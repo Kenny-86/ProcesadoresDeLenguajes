@@ -94,7 +94,7 @@ public class AnalizadorSintactico {
 
 	public AnalizadorSintactico(String dir) {
 		gestErr=new GestorErrores();
-		aLexico=new AnalizadorLexico(dir, gestErr);
+		aLexico=new AnalizadorLexico(dir, gestErr, "TablaSimbolos.txt");
 		pila=new Stack<>();
 		//rellenarlo 
 		rellenarTraductores();
