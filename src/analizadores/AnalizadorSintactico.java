@@ -6,15 +6,17 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Stack;
 
+import auxiliar.Variable;
+
 public class AnalizadorSintactico {
 	/*private final String[] terminales= {"if","(", ")","for","id", "=",";","{", "}", "let", "int", "float", "boolean", "string", "function", "void", "||",
 			"==", "+", "-", ",", "echo", "prompt", "return", "ent", "cad", "real", "veracidad", "++"};
 	private final String[] noTerminales = {"P", "B", "F", "E","E1","G","T","D","U","U1","H","A","C","S","S1","L","R","R1","V","V1","Q","X","K" };
 	 */
-	private final String axioma = "P";
+	private final Variable axioma = new Variable("P","");
 	private AnalizadorLexico aLexico;
 	private GestorErrores gestErr;
-	private Stack<String> pila;
+	private Stack<Variable> pila;
 	private final String[][] M= {
 			// A
 			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "id:T:K", "err", "err", "err", "err", "err", "err", "err", "err", "void", "err", "err", "err", "err"},
@@ -106,21 +108,21 @@ public class AnalizadorSintactico {
 	public ArrayList<Integer>analisisSi() {
 		pila.clear();
 		parse.clear();
-		pila.push("$");
+		pila.push(new Variable("$", ""));
 		pila.push(axioma);
 		//el token nos lo tiene que dar el analizador léxico
-		String token = aLexico.analisisL().simbolo();
+		Variable token = (Variable)aLexico.analisisL();
 
-		while(!pila.peek().equals("$")) {
-			String tope = pila.peek();
-			int columna = traductorTerminales.get(token);
+		while(!pila.peek().simbolo().equals("$")) {
+			String tope = pila.peek().simbolo();
+			int columna = traductorTerminales.get(token.simbolo());
 			if (traductorTerminales.containsKey(tope)) { //el tope es terminal
 				pila.pop();
-				if (tope.equals(token)) {
-					token=aLexico.analisisL().simbolo();
+				if (tope.equals(token.simbolo())) {
+					token=(Variable)aLexico.analisisL();
 				}
 				else {
-					gestErr.error9(token, tope);
+					gestErr.error9(token.simbolo(), tope);
 				}
 			}
 			else {//el tope no es terminal
@@ -136,13 +138,13 @@ public class AnalizadorSintactico {
 				if(!consecuente.isEmpty()) {
 					String[]elementos = consecuente.split(":");
 					for(int i=elementos.length; i>0; --i) {
-						pila.push(elementos[i-1]);
+						pila.push(new Variable(elementos[i-1], ""));
 					}
 				}
 			}
 		}
-		if(!token.equals("$")) {
-			gestErr.errorN(token);
+		if(!token.simbolo().equals("$")) {
+			gestErr.errorN(token.simbolo());
 		}
 		return parse;
 	}

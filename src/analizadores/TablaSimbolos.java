@@ -94,4 +94,21 @@ public class TablaSimbolos {
 			System.out.println("La tabla pedida no existe");
 		}
 	}
+	
+	public void destruirTablaGlobal() {
+		TS_Gestor.Tabla tablaGlobal = TS_Gestor.Tabla.GLOBAL;
+		int comprobar = gestor.destroy(tablaGlobal);
+		if (comprobar == 10) {
+			System.out.println("La tabla pedida no existe");
+		}
+	}
+	
+	public void destruirTablaLocal() {
+		TS_Gestor.Tabla tablaLocal = TS_Gestor.Tabla.LOCAL;
+		int comprobar = gestor.destroy(tablaLocal);
+		if (comprobar == 10) {
+			System.out.println("La tabla pedida no existe");
+		}
+	}
+	
 }
