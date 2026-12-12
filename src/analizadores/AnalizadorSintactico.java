@@ -201,6 +201,10 @@ public class AnalizadorSintactico {
 			e.printStackTrace();
 		}
 	}
+	protected Stack<Variable> getPila(){
+		return pila;
+	}
+	
 	private void rellenarTraductores() {
 		//hacer todos los puts
 		traductorNoTerminales.put("A", 0);
