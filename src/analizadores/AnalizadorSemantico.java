@@ -25,8 +25,8 @@ public class AnalizadorSemantico {
 	
 	public void traductorAcionSem(int id) {
 		switch(id) {
-		case 1:accionSemantica11(); break; 
-		case 100: accionSemantica12();  break; 
+		case 11:accionSemantica11(); break; 
+		case 12: accionSemantica12();  break; 
 		case 21: accionSemantica21(); break; 
 		case 22: accionSemantica22(); break; 
 		case 23: accionSemantica23(); break; //Accion semántica de tipo sintetizado
@@ -43,36 +43,36 @@ public class AnalizadorSemantico {
 
 
 	private void accionSemantica73() {
-		aSt.getPila().peek().setTipo("tipo_OK");
+		pilaAux.peek().setTipo("tipo_OK");
 	}
 
 
 	private void accionSemantica44() {
-		aSt.getPila().peek().setTipo("cadena");
-		aSt.getPila().peek().setAncho(64);
+		pilaAux.peek().setTipo("cadena");
+		pilaAux.peek().setAncho(64);
 	}
 
 
 	private void accionSemantica43() {
-		aSt.getPila().peek().setTipo("logico");
-		aSt.getPila().peek().setAncho(1);
+		pilaAux.peek().setTipo("logico");
+		pilaAux.peek().setAncho(1);
 	}
 
 
 	private void accionSemantica42() {
-		aSt.getPila().peek().setTipo("real");
-		aSt.getPila().peek().setAncho(2);
+		pilaAux.peek().setTipo("real");
+		pilaAux.peek().setAncho(2);
 	}
 
 
 	private void accionSemantica41() {
-		aSt.getPila().peek().setTipo("entero");
-		aSt.getPila().peek().setAncho(1);
+		pilaAux.peek().setTipo("entero");
+		pilaAux.peek().setAncho(1);
 	}
 
 
 	private void accionSemantica33() {
-		aSt.getPila().peek().setTipo("vacio");
+		pilaAux.peek().setTipo("vacio");
 		
 	}
 
@@ -90,7 +90,7 @@ public class AnalizadorSemantico {
 
 	//Accción semantica de tipo sintetizado sencilla
 	private void accionSemantica23() {
-		aSt.getPila().peek().setTipo(pilaAux.peek().getTipo());//sintetización del tipe de la pila auxiliar a la pila principal
+		pilaAux.peek().setTipo(aSt.getPila().peek().getTipo());//sintetización del tipe de la pila auxiliar a la pila principal
 	}
 
 
