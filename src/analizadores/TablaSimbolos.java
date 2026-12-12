@@ -114,5 +114,9 @@ public class TablaSimbolos {
 	public String buscaTipoTS(int posicion) {
 		return gestor.getTipo(posicion);
 	}
+
+	public void setTipo(int posicion, String tipo) {
+		gestor.setTipo(posicion, tipo);
+	}
 	
 }
