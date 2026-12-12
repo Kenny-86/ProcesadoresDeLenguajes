@@ -110,5 +110,9 @@ public class TablaSimbolos {
 			System.out.println("La tabla pedida no existe");
 		}
 	}
+
+	public String buscaTipoTS(int posicion) {
+		return gestor.getTipo(posicion);
+	}
 	
 }
