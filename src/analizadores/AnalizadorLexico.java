@@ -24,6 +24,7 @@ public class AnalizadorLexico {
 	private int cont;
 	private GestorErrores gestorErr ;
 	private int longiCadena;
+	private boolean zonaDeclaracion;
 	/* Columnas: 0 letra, 1 digito, 2 '_', 3 '+', 4 '-', 5 '|', 6 '=', 7 '*', 8 '/',
 	 * 9 EOF, 10 '"', 11 blanco/tab/salto, 12 ',', 13 ';', 14 '(', 15 ')', 16 '{', 17 '}',
 	 * 18 '.', 19 otro.
@@ -72,6 +73,7 @@ public class AnalizadorLexico {
 		texto = lector();
 		cont=0;
 		this.gestorErr = gestErr;
+		zonaDeclaracion=false;
 	}
 
 	public ArrayList<Character> lector() {
@@ -309,5 +311,7 @@ public class AnalizadorLexico {
 		return null;
 	}
 
-
+	public void setZona(boolean zona){
+		this.zonaDeclaracion=zona;
+	}
 }
