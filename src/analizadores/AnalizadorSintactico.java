@@ -263,5 +263,7 @@ public class AnalizadorSintactico {
 		traductorTerminales.put("$", 29);
 	}
 
-
+	public void setZona(boolean zona) {
+		aLexico.setZona(zona);
+	}
 }
