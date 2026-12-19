@@ -32,6 +32,7 @@ public class AnalizadorSemantico {
 		case 23: accionSemantica23(); break; //Accion semántica de tipo sintetizado
 		case 24: accionSemantica24(); break; 
 		case 25: accionSemantica25(); break; 
+		case 31: accionSemantica31(); break;
 		case 33: accionSemantica33(); break;
 		case 41: accionSemantica41(); break;
 		case 42: accionSemantica42(); break;
