@@ -55,9 +55,25 @@ public class AnalizadorSemantico {
 		case 123: accionSemantica123(); break;
 		case 124: accionSemantica124(); break;
 		case 125: accionSemantica125(); break;
+		case 132: accionSemantica132();break;
 		}
 	}
 
+	private void accionSemantica132() {
+		pilaAux.pop();
+		Variable V1=pilaAux.peek();
+		int v1Pos=Integer.parseInt(V1.getAtributo());
+		if(tS.buscaTipoTS(v1Pos).equals("vacio")){
+			aSt.getPila().peek().setTipo("entero");
+			tS.setTipo(v1Pos, "entero");
+			tS.setDirMem(v1Pos, despG);
+			despG++;
+		}
+		else {
+			aSt.getPila().peek().setTipo(tS.buscaTipoTS(v1Pos));
+		}
+	}
+	
 	private void accionSemantica125() {
 		pilaAux.get(1).setTipo("cadena");
 		pilaAux.pop();
