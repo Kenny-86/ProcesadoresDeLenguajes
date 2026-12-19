@@ -286,6 +286,28 @@ else if(U.tipo==R1.tipo)
 		pilaAux.pop();
 	}
 
+	private void accionSemantica31() {//Incompleta, falta lo de la memoria
+		Variable E=aSt.getPila().pop();
+		aSt.getPila().pop();
+		Variable id=aSt.getPila().pop();
+		id.setTipo(tS.buscaTipoTS(Integer.parseInt(id.getAtributo())));
+		if(!id.getTipo().equals("vacio")) {
+			if(id.getTipo().equals(E.getTipo())){
+				aSt.getPila().peek().setTipo(E.getTipo());
+			}
+			else if(E.getTipo().equals("entero")) {
+				aSt.getPila().peek().setTipo(E.getTipo());
+				tS.setTipo(Integer.parseInt(id.getAtributo()), "entero");
+				tS.setDirMem(Integer.parseInt(id.getAtributo()), despG);
+				despG++;
+			}
+		}
+		else{
+			aSt.getPila().peek().setTipo("tipo_Error");
+		}
+	}
+
+
 
 	private void accionSemantica25() {
 		// TODO Auto-generated method stub
