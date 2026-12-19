@@ -333,7 +333,7 @@ else if(U.tipo==R1.tipo)
 			else if(E.getTipo().equals("entero")) {
 				aSt.getPila().peek().setTipo(E.getTipo());
 				tS.setTipo(Integer.parseInt(id.getAtributo()), "entero");
-				tS.setDirMem(Integer.parseInt(id.getAtributo()), despG);
+				tS.setDirMemoria(Integer.parseInt(id.getAtributo()), despG);
 				despG++;
 			}
 		}
@@ -382,5 +382,8 @@ else if(U.tipo==R1.tipo)
 		despG=0;
 		zonaDecl=false;
 	}
-
+	
+	private void zonaDeclaracion() {
+		aSt.setZona(zonaDecl);
+	}
 }
