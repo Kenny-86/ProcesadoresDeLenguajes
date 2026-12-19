@@ -118,5 +118,16 @@ public class TablaSimbolos {
 	public void setTipo(int posicion, String tipo) {
 		gestor.setTipo(posicion, tipo);
 	}
+
+	public void setDirMemoria(int posicion, int desplazamiento) {
+		int res = gestor.setValorAtributoEnt(posicion,"despl",desplazamiento);
+		switch (res) {
+		case 5:  System.out.println("setDirMemoria: posición incorrecta (" + posicion + ")"); break;
+		case 7:  System.out.println("setDirMemoria: 'despl' ya tenía valor"); break;
+		case 8:  System.out.println("setDirMemoria: 'despl' no está definido como ENTERO"); break;
+		case 9:  System.out.println("setDirMemoria: el atributo no existe"); break;
+		case 10: System.out.println("setDirMemoria: la tabla de esa posición no existe"); break;
+		}
+	}
 	
 }
