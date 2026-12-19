@@ -38,7 +38,7 @@ public class AnalizadorSemantico {
 		case 42: accionSemantica42(); break;
 		case 43: accionSemantica43(); break;
 		case 44: accionSemantica44(); break;
-		case 67: accionSemantica67();break:
+		case 67: accionSemantica67();break;
 		case 71: accionSemantica71();break;
 		case 72: accionSemantica72();break;
 		case 73: accionSemantica73();break;
