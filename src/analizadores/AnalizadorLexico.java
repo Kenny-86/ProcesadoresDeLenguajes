@@ -73,7 +73,6 @@ public class AnalizadorLexico {
 		texto = lector();
 		cont=0;
 		this.gestorErr = gestErr;
-		zonaDeclaracion=false;
 	}
 
 	public ArrayList<Character> lector() {
@@ -272,13 +271,25 @@ public class AnalizadorLexico {
 
 			case "GT3":
 				if (gestor.getEntradaTPalabrasReservadas(lexema) == 0) {
-					int pos = gestor.addEntradaTSGlobal(lexema);
-					if (pos == 0) {                        // ya estaba en la tabla
-						pos = gestor.getEntradaTSGlobal(lexema);
+					//identificador
+					if(zonaDeclaracion) {
+						if(gestor.getEntradaTS(lexema)==0) {//identificador nuevo
+							int pos = gestor.addEntradaTSGlobal(lexema);
+							return tokenStringId(pos);
+						}
+						else {//identificador repetido
+							//llamar al gestor de errores, el identificador se está creando dos veces
+						}
 					}
-					return tokenStringId(pos);
-				} 
-				else {
+					else {//zonadecl==false
+						int pos = gestor.getEntradaTS(lexema);
+						if(pos==0) {//declaracion implicita
+							pos = gestor.addEntradaTSGlobal(lexema);
+						}
+						return tokenStringId(pos);
+					}
+				}
+				else {//palabra reservada
 					return tokenStringPalabraReservada(lexema);
 				}
 			case "GT4": return tokenStringPalabraReservada("suma");
@@ -310,8 +321,8 @@ public class AnalizadorLexico {
 		}
 		return null;
 	}
-
-	public void setZona(boolean zona){
-		this.zonaDeclaracion=zona;
+	protected void setZona(boolean zona){
+		zonaDeclaracion=zona;
 	}
+
 }
