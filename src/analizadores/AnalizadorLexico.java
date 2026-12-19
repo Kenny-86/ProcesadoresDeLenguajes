@@ -6,8 +6,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
+import tslib.*;
 import auxiliar.*;
-import tslib.TS_Gestor;
 
 public class AnalizadorLexico {
 	private String direccion;
@@ -18,12 +18,12 @@ public class AnalizadorLexico {
 	private int estado;
 	private int columnaActual;
 	private int contadorDecimal;
-	private TablaSimbolos tS;
-	private TS_Gestor gestor;
-	private ArrayList<Character> texto;
+	private TS_Gestor gestor = new TS_Gestor("TablaSimbolos.txt");
+	ArrayList<Character> texto;
 	private int cont;
-	private GestorErrores gestorErr ;
-	private int longiCadena;
+	GestorErrores gestorErr = new GestorErrores();
+	private boolean zonaDeclaracion;
+
 	/* Columnas: 0 letra, 1 digito, 2 '_', 3 '+', 4 '-', 5 '|', 6 '=', 7 '*', 8 '/',
 	 * 9 EOF, 10 '"', 11 blanco/tab/salto, 12 ',', 13 ';', 14 '(', 15 ')', 16 '{', 17 '}',
 	 * 18 '.', 19 otro.
@@ -59,7 +59,7 @@ public class AnalizadorLexico {
 			/*11*/{"L","L","L","L","L","L","L","L","L","E2","L","L","L","L","L","L","L","L","L","L"}
 	};
 
-	public AnalizadorLexico(String dir, GestorErrores gestErr, String dirTS) {
+	public AnalizadorLexico(String dir) {
 		direccion = dir;
 		lexema = "";
 		entero = 0;
@@ -67,11 +67,22 @@ public class AnalizadorLexico {
 		this.fichero = "tokens.txt";
 		new File(fichero).delete();
 		estado = 0;
-		tS=new TablaSimbolos(dirTS);
-		gestor= tS.getGestor();
+		crearTPalRes(gestor); // primero las palabras reservadas
+		crearAtributos(gestor);
+		crearTablaGlobal(gestor); // despues la tabla global
 		texto = lector();
 		cont=0;
-		this.gestorErr = gestErr;
+		gestorErr = new GestorErrores();
+		zonaDeclaracion=false;
+	}
+
+	public void crearAtributos(TS_Gestor gestor) {
+		int r = gestor.createAtributo("despl",
+				TS_Gestor.DescripcionAtributo.DIR,
+				TS_Gestor.TipoDatoAtributo.ENTERO);
+		if (r != 0) {
+			System.out.println("Error al definir el atributo, código " + r);
+		}
 	}
 
 	public ArrayList<Character> lector() {
@@ -102,6 +113,57 @@ public class AnalizadorLexico {
 		}
 	}
 
+	public void crearTPalRes(TS_Gestor gestor) {
+		int comprobar = gestor.createTPalabrasReservadas();
+		if (comprobar != 0) {
+			System.out.println("Error al crear la tabla de palabras reservadas, ya existe");
+		}
+		gestor.addEntradaTPalabrasReservadas("boolean");
+		gestor.addEntradaTPalabrasReservadas("echo");
+		gestor.addEntradaTPalabrasReservadas("float");
+		gestor.addEntradaTPalabrasReservadas("for");
+		gestor.addEntradaTPalabrasReservadas("function");
+		gestor.addEntradaTPalabrasReservadas("if");
+		gestor.addEntradaTPalabrasReservadas("int");
+		gestor.addEntradaTPalabrasReservadas("let");
+		gestor.addEntradaTPalabrasReservadas("prompt");
+		gestor.addEntradaTPalabrasReservadas("return");
+		gestor.addEntradaTPalabrasReservadas("string");
+		gestor.addEntradaTPalabrasReservadas("void");
+		gestor.addEntradaTPalabrasReservadas("false");
+		gestor.addEntradaTPalabrasReservadas("true");
+	}
+
+	public void crearTablaGlobal(TS_Gestor gestor) {
+		int comprobar = gestor.createTSGlobal();
+		switch (comprobar) {
+		case 1: System.out.println("Se está intentando crear la tabla global de nuevo, ya está creada"); break;
+		case 2: System.out.println("Se tiene que crear primero la tabla de palabras reservadas"); break;
+		case 3: System.out.println("No se han definido los atributos"); break;
+		}
+	}
+
+	public void crearTablaLocal(TS_Gestor gestor) {
+		int comprobar = gestor.createTSLocal();
+		switch (comprobar) {
+		case 2: System.out.println("Se tiene que crear primero la tabla global"); break;
+		case 14: System.out.println("No se ha creado la tabla de palabras reservadas"); break;
+		}
+	}
+
+	public void mostrarTabla(TS_Gestor gestor, TS_Gestor.Tabla tabla) {
+		int comprobar = gestor.show(tabla);
+		if (comprobar == 10) {
+			System.out.println("La tabla pedida no existe");
+		}
+	}
+
+	public void escribirTabla(TS_Gestor gestor, TS_Gestor.Tabla tabla) {
+		int comprobar = gestor.write(tabla);
+		if (comprobar == 10) {
+			System.out.println("La tabla pedida no existe");
+		}
+	}
 
 	public Token tokenStringEntero() {
 		Token tk = new Token("entero", ""+entero);
@@ -110,31 +172,28 @@ public class AnalizadorLexico {
 	}
 
 	public Token tokenStringReal() {
-		// Aqui pasamos a String pero podemos calcular el valor del real con la fórmula de  entero+realMath.pow(10, -contadorDecimal)
-		//String.format("%."+contadorDecimal+"f",(entero+realMath.pow(10, -contadorDecimal)) ).replace(',', '.');
-		Token tk=new Token("real", ""+entero+"."+real);
-		entero=0;
-		real = 0;
-		contadorDecimal = 0;
-		return tk;
-	}
+        // Aqui pasamos a String pero podemos calcular el valor del real con la fórmula de  entero+realMath.pow(10, -contadorDecimal)
+        //String.format("%."+contadorDecimal+"f",(entero+realMath.pow(10, -contadorDecimal)) ).replace(',', '.');
+        Token tk=new Token("real", ""+entero+"."+real);
+        entero=0;
+        real = 0;
+        contadorDecimal = 0;
+        return tk;
+    }
 
 	public Token tokenStringId(int posTS) {
 		lexema="";
-		longiCadena=0;
 		return new Token("id", ""+posTS);
 	}
 
 	public Token tokenStringCadCAr() {
 		Token tk= new Token("cadena", lexema);
 		lexema="";
-		longiCadena=0;
 		return tk;
 	}
 
 	public Token tokenStringPalabraReservada(String nombre) {
 		lexema="";
-		longiCadena=0;
 		return new Token(nombre, "");
 	}
 
@@ -152,7 +211,6 @@ public class AnalizadorLexico {
 
 	public void concatenarCaracteres(char caracter) {
 		lexema = lexema.concat("" + caracter);
-		longiCadena++;
 	}
 
 	private void reiniciarAcumuladores() {
@@ -160,10 +218,10 @@ public class AnalizadorLexico {
 		entero = 0;
 		real = 0;
 		contadorDecimal=0;
-		longiCadena=0;
 	}
-
-	public Token analisisL() {
+	
+	public Token analisis() {
+		
 		Token tk = null;
 		while (cont< texto.size()) {
 			char caracter = texto.get(cont);
@@ -183,35 +241,29 @@ public class AnalizadorLexico {
 				cont++;
 			}
 			if(tk!=null) {
-				return tk;
+			return tk;
 			}
 		}
 
 		// Fin de fichero (columna 9). Puede hacer falta dos pasadas: la primera cierra el
 		// token pendiente (si lo hay) y la segunda emite el token eof.
 		columnaActual = 9;
-		String accionActual = acciones[estado][9];
-		int estadoSiguiente = transiciones[estado][9];
-		ejecutarAcciones(accionActual, ' ', gestorErr);
-		estado = (estadoSiguiente >= 12) ? 0 : estadoSiguiente;
-		//anl.ejecutarAcciones("GT17", ' ', gestorErr);
+			String accionActual = acciones[estado][9];
+			int estadoSiguiente = transiciones[estado][9];
+			ejecutarAcciones(accionActual, ' ', gestorErr);
+			estado = (estadoSiguiente >= 12) ? 0 : estadoSiguiente;
+			//anl.ejecutarAcciones("GT17", ' ', gestorErr);
 
-		tS.escribirTablaGlobal( );
+		escribirTabla(gestor, TS_Gestor.Tabla.GLOBAL);
 		return tokenStringPalabraReservada("eof") ;
 	}
 	
-	
-	public static void main (String[] args) {
-		GestorErrores gestErr = new GestorErrores();
-		AnalizadorLexico aL = new AnalizadorLexico("ficheroTexto.txt", gestErr, "TablaSimbolos.txt");
-		Token tk = aL.analisisL();
-		while(!tk.getCodToken().equals("eof")) {
-			aL.escribirTexto(tk.toString());
-			tk = aL.analisisL();
+	public static void main(String[] args) {
+		AnalizadorLexico anl = new AnalizadorLexico("ficheroTexto.txt");
+		for (int i=0; i<100; i++) {
+		System.out.println(anl.analisis().toString()); 
 		}
-		aL.escribirTexto(tk.toString());
 	}
-
 
 	private static int obtenerColumna(char c) {
 		if (Character.isLetter(c)) return 0;
@@ -256,7 +308,7 @@ public class AnalizadorLexico {
 					reiniciarAcumuladores();
 				}
 				else {
-					return tokenStringEntero(); 
+				return tokenStringEntero(); 
 				}
 				break;
 			case "GT2":
@@ -265,7 +317,7 @@ public class AnalizadorLexico {
 					reiniciarAcumuladores();
 				}
 				else {
-					return tokenStringReal(); }
+				return tokenStringReal(); }
 				break;
 
 			case "GT3":
@@ -286,9 +338,9 @@ public class AnalizadorLexico {
 			case "GT8": return tokenStringPalabraReservada("asignacion");
 			case "GT9": return tokenStringPalabraReservada("igualdad"); 
 			case "GT10":
-				if(longiCadena>66) {//contamos la longitud de la cadema para ver si es válida, incluye las comillas
+				if(lexema.length()<66) {//contamos la longitud de la cadema para ver si es válida, incluye las comillas
 					gestorErr.error6(lexema);
-					reiniciarAcumuladores();}
+					lexema="";}
 				else{
 					return tokenStringCadCAr();
 				}break;
@@ -308,6 +360,8 @@ public class AnalizadorLexico {
 		}
 		return null;
 	}
-
+	public void setZona(boolean zona) {
+		this.zonaDeclaracion=zona;
+	}
 
 }
