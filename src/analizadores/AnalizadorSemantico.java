@@ -67,7 +67,7 @@ public class AnalizadorSemantico {
 		if(tS.buscaTipoTS(v1Pos).equals("vacio")){
 			aSt.getPila().peek().setTipo("entero");
 			tS.setTipo(v1Pos, "entero");
-			tS.setDirMem(v1Pos, despG);
+			tS.setDirMemoria(v1Pos, despG);
 			despG++;
 		}
 		else {
