@@ -32,19 +32,23 @@ public class AnalizadorSemantico {
 		case 23: accionSemantica23(); break; //Accion semántica de tipo sintetizado
 		case 24: accionSemantica24(); break; 
 		case 25: accionSemantica25(); break; 
+		case 26: accionSemantica26(); break; //Zonadecl=true
 		case 31: accionSemantica31(); break;
 		case 33: accionSemantica33(); break;
 		case 41: accionSemantica41(); break;
 		case 42: accionSemantica42(); break;
 		case 43: accionSemantica43(); break;
 		case 44: accionSemantica44(); break;
+		case 51: accionSemantica51(); break;
+		case 52: accionSemantica52(); break;
+		case 53: accionSemantica53(); break;
 		case 67: accionSemantica67();break;
-		case 69: accionSemantica69(); break;
 		case 71: accionSemantica71();break;
 		case 72: accionSemantica72();break;
 		case 73: accionSemantica73();break;
 		case 81: accionSemantica81(); break;
 		case 83: accionSemantica83(); break;
+		case 91: accionSemantica91(); break;
 		case 101: accionSemantica101();break;
 		case 102: accionSemantica102();break;
 		case 103: accionSemantica103();break;
@@ -75,7 +79,7 @@ public class AnalizadorSemantico {
 			aSt.getPila().peek().setTipo(tS.buscaTipoTS(v1Pos));
 		}
 	}
-	
+
 	private void accionSemantica125() {
 		pilaAux.get(1).setTipo("cadena");
 		pilaAux.pop();
@@ -117,7 +121,7 @@ public class AnalizadorSemantico {
 	/*U1 -> + V U11[U1.tipo=if(U11.tipo==vacio)||((V.tipo==U1.tipo)&&((V.tipo==entero) || (V.tipo==real)))
 			then V.tipo
 			else Tipo_Error]
-*/
+	 */
 	private void accionSemantica106() {
 		Variable U11=aSt.getPila().pop();
 		String U11Tipo=U11.getTipo();
@@ -128,13 +132,13 @@ public class AnalizadorSemantico {
 		}
 		else aSt.getPila().peek().setTipo("tipo_Error");
 	}
-	
+
 	/*U -> V U1 [U.tipo=if(U1.tipo==vacio) 
 then V.tipo
 else if((V.tipo==U1.tipo) &&((V.tipo==entero) || (V.tipo==real)))
 then V.tipo
 else Tipo_Error]
-*/
+	 */
 	private void accionSemantica105() {
 		Variable U1=aSt.getPila().pop();
 		String U1Tipo=U1.getTipo();
@@ -152,7 +156,7 @@ else Tipo_Error]
 	/*R1 -> == U R11 [R1.tipo=if((R11.tipo==vacio) || (R11.tipo==U.tipo) )
 			then U.tipo
 else Tipo_Error]
-*/
+	 */
 	private void accionSemantica104() {
 		Variable R11=aSt.getPila().pop();
 		String R11Tipo=R11.getTipo();
@@ -171,7 +175,7 @@ then U.tipo
 else if(U.tipo==R1.tipo)
 	then logico
 	else Tipo_Error]
-*/
+	 */
 	private void accionSemantica103() {
 		Variable R1=aSt.getPila().pop();
 		String R1Tipo=R1.getTipo();
@@ -188,7 +192,7 @@ else if(U.tipo==R1.tipo)
 	/*E1 -> || R E11 [E1.tipo=if((R.tipo == logico) && ((E11.tipo ==logico)||(E11.tipo==vacio)))
 					then logico
 					else Tipo_error]
-*/
+	 */
 	private void accionSemantica102() {
 		Variable E1=aSt.getPila().pop();
 		String E1Tipo=E1.getTipo();
@@ -207,7 +211,7 @@ else if(U.tipo==R1.tipo)
 	else if((E1.tipo==logico)&&(R.tipo==logico))
 	then logico
 	else Tipo_Error
-*/
+	 */
 	private void accionSemantica101() {
 		Variable E1=aSt.getPila().pop();
 		String E1Tipo=E1.getTipo();
@@ -221,6 +225,24 @@ else if(U.tipo==R1.tipo)
 		}
 		else aSt.getPila().peek().setTipo("tipo_Error");
 	}
+	
+	private void accionSemantica91() {
+		pilaAux.pop();
+		int idPos = Integer.parseInt(pilaAux.get(2).getAtributo());
+		String idTipo=tS.buscaTipoTS(idPos);
+		if(idTipo.equals(pilaAux.pop().getTipo())) {
+			pilaAux.pop();
+			pilaAux.peek()	.setTipo("tipo_OK");
+			}
+		else if(idTipo.equals("vacio") && pilaAux.pop().getTipo().equals("entero")) {
+			pilaAux.pop();
+			pilaAux.peek()	.setTipo("tipo_OK");
+			tS.setTipo(idPos, "entero");
+			tS.setDirMemoria(idPos, despG++);
+			
+		}
+	}
+
 	/*
 	 S -> return X; [S.tipo=if (S.ret==X.tipo)
 			then tipo_OK
@@ -262,7 +284,7 @@ else if(U.tipo==R1.tipo)
 	C -> [B.ret=C.ret, C1.ret=C.ret]B C1 [C.tipo= if(C1.tipo==tipo_OK)
 		then B.tipo
 		else tipo_Error]
-	*/
+	 */
 	private void accionSemantica72() {
 		if(pilaAux.pop().getTipo().equals("tipo_OK")) {
 			pilaAux.get(1).setTipo(pilaAux.pop().getTipo());
@@ -277,22 +299,6 @@ else if(U.tipo==R1.tipo)
 		aSt.getPila().get(0).setRet(pilaAux.peek().getRet());
 	}
 
-	private void accionSemantica69() {
-		Variable K1=pilaAux.pop();
-		Variable T=pilaAux.pop();
-		Variable id=pilaAux.pop();
-		pilaAux.pop();
-		int idPos=Integer.parseInt(id.getAtributo());
-		tS.setTipo(idPos, T.getTipo());
-		tS.setDirMemoria(idPos, despL);
-		despL+=T.getAncho();
-		if(!K1.getTipo().equals("vacio")) {
-			aSt.getPila().peek().setTipo(T.getTipo()+"x"+K1.getTipo());
-		}
-		else {
-			aSt.getPila().peek().setTipo(T.getTipo());
-		}
-	}
 	private void accionSemantica67() {
 		zonaDecl=true;
 		zonaDeclaracion();
@@ -312,7 +318,35 @@ else if(U.tipo==R1.tipo)
 			aSt.getPila().peek().setTipo(T.getTipo());
 		}
 	}
-	
+	/*
+	F -> function id [TSL=CrearTS(), TSActual=TSL, despL=0, InsertarETQ(id.pos, newETQ)] 
+	H ( A ){ [InsertaTipoTS(id.pos, A.tipo→H.tipo),C.ret=H.tipo] 
+	C } [if(C.tipo==tipo_Error) then Error(...)
+	      DestruirTS(TSL), TSActual= TSG]
+*/
+	private void accionSemantica53() {
+		pilaAux.pop();
+		if(pilaAux.pop().getTipo().equals("tipo_Error")) {
+			//llamada al gestor de errores
+		}
+		tS.escribirTablaLocal();
+		tS.destruirTablaLocal();
+		tsActual=TS_Gestor.Tabla.GLOBAL;
+		
+	}
+	private void accionSemantica52() {
+		int idPos=Integer.parseInt(pilaAux.get(4).getAtributo());
+		tS.setTipo(idPos, pilaAux.get(1).getTipo()+"->"+ pilaAux.get(3).getTipo());
+		aSt.getPila().peek().setRet(pilaAux.get(3).getTipo()); 
+		
+	}
+	private void accionSemantica51() {
+		tS.crearTablaLocal();
+		tsActual = TS_Gestor.Tabla.LOCAL;
+		despL=0;
+		//insertar etiqueta
+	}
+
 	private void accionSemantica44() {
 		pilaAux.get(1).setTipo("cadena");
 		pilaAux.get(1).setAncho(64);
@@ -360,7 +394,10 @@ else if(U.tipo==R1.tipo)
 			aSt.getPila().peek().setTipo("tipo_Error");
 		}
 	}
-
+public void accionSemantica26() {
+	zonaDecl=true;
+	zonaDeclaracion();
+}
 	/*
 	 B ->[ZonaDeclaracion=true] let id TD;[B.tipo=if((D.tipo==T.tipo)|| (D.tipo==vacio))
 	then tipo_Ok 
@@ -369,27 +406,27 @@ else if(U.tipo==R1.tipo)
 	if(TSActual==TSG)
 	then SetDirMem(despG), despG+=T.ancho
 	else SetDirMem(despL), despL+=T.ancho, ZonaDeclaracion=false]
-	*/
-		private void accionSemantica25() {
-			pilaAux.pop(); //quitamos el ; 
-			int idPos= Integer.parseInt(pilaAux.get(2).getAtributo());
-			if((pilaAux.peek().getTipo().equals(pilaAux.get(1).getAtributo())|| pilaAux.peek().getTipo().equals("vacio"))){
-				pilaAux.get(4).setTipo("tipo_OK");
-				if(tsActual.equals(TS_Gestor.Tabla.GLOBAL)) {
-					tS.setDirMemoria(idPos, despG); //igual es necesario comprobar en que TS lo hemos puesto
-					despG+=pilaAux.get(1).getAncho();
-				}
-				else {
-					tS.setDirMemoria(idPos, despL);
-					despL+=pilaAux.get(1).getAncho();
-				}
-				zonaDecl=false;
+	 */
+	private void accionSemantica25() {
+		pilaAux.pop(); //quitamos el ; 
+		int idPos= Integer.parseInt(pilaAux.get(2).getAtributo());
+		if((pilaAux.peek().getTipo().equals(pilaAux.get(1).getAtributo())|| pilaAux.peek().getTipo().equals("vacio"))){
+			pilaAux.get(4).setTipo("tipo_OK");
+			if(tsActual.equals(TS_Gestor.Tabla.GLOBAL)) {
+				tS.setDirMemoria(idPos, despG); //igual es necesario comprobar en que TS lo hemos puesto
+				despG+=pilaAux.get(1).getAncho();
 			}
 			else {
-				pilaAux.get(4).setTipo("tipo_OK");
-				//llamada al gestor de errores
+				tS.setDirMemoria(idPos, despL);
+				despL+=pilaAux.get(1).getAncho();
 			}
-			}
+			zonaDecl=false;
+		}
+		else {
+			pilaAux.get(4).setTipo("tipo_OK");
+			//llamada al gestor de errores
+		}
+	}
 	/*
 	 B ->[S.ret=B.ret] S [B.tipo=S.tipo]
 	 */
@@ -406,10 +443,10 @@ else if(U.tipo==R1.tipo)
 		// TODO Auto-generated method stub
 
 	}
-/* [B.tipo=if (E.tipo==logico)
+	/* [B.tipo=if (E.tipo==logico)
            then S.tipo
            else tipo_Error]
-*/
+	 */
 	private void accionSemantica21() {
 		Variable S=pilaAux.pop();
 		pilaAux.pop();
@@ -425,7 +462,7 @@ else if(U.tipo==R1.tipo)
 	}
 	/*
 	P1->[TSG:=CrearTS(), TSActual:=TSG, despG=0, ZonaDecl=false] P [DestruirTS(TSG)]
-		*/
+	 */
 	private void accionSemantica12() {
 		tS.escribirTablaGlobal();
 		tS.destruirTablaGlobal();
@@ -437,7 +474,7 @@ else if(U.tipo==R1.tipo)
 		zonaDecl=false;
 		zonaDeclaracion();
 	}
-	
+
 	private void zonaDeclaracion() {
 		aSt.setZona(zonaDecl);
 	}

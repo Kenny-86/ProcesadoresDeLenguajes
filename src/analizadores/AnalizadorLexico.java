@@ -278,7 +278,7 @@ public class AnalizadorLexico {
 							return tokenStringId(pos);
 						}
 						else {//identificador repetido
-							//llamar al gestor de errores, el identificador se está creando dos veces
+							gestorErr.error10(lexema);//el identificador se está creando dos veces
 						}
 					}
 					else {//zonadecl==false
