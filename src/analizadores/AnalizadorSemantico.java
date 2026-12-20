@@ -1,5 +1,6 @@
 package analizadores;
 
+import java.util.ArrayList;
 import java.util.Stack;
 
 import auxiliar.Variable;
@@ -18,8 +19,17 @@ public class AnalizadorSemantico {
 		pilaAux=new Stack <>();
 		aSt= new AnalizadorSintactico(dirFich);
 	}
-
-
+	/*
+	public void analisisSem() {
+		accionSemantica11();
+		int accSem =aSt.analisisSi();
+		while(accSem!=0) {
+		traductorAcionSem(accSem);
+		accSem = aSt.analisisSi();
+		}
+		accionSemantica12();
+	}
+		*/
 	public void traductorAcionSem(int id) {
 		switch(id) {
 		case 11:accionSemantica11(); break; 
@@ -45,7 +55,7 @@ public class AnalizadorSemantico {
 		case 52: accionSemantica52(); break;
 		case 53: accionSemantica53(); break;
 		case 67: accionSemantica67();break;
-		case 69:accionSemantica69();break;
+		case 69: accionSemantica69();break;
 		case 71: accionSemantica71();break;
 		case 72: accionSemantica72();break;
 		case 81: accionSemantica81(); break;
@@ -88,11 +98,11 @@ public class AnalizadorSemantico {
 	
 	private void accionSemantica131() {
 		pilaAux.pop();
-		int idPos = Integer.parseInt(pilaAux.get(2).getAtributo());
+		int idPos =Integer.parseInt(pilaAux.get(2).getAtributo());
 		String idTipo= tS.buscaTipoTS(idPos);
-		if (idTipo.contains(pilaAux.pop().getTipo()+"->")){
+		if (idTipo.equals("función") && tS.getTipoParams(idPos).equals(pilaAux.pop().getTipo())){
 			pilaAux.pop();
-			//pilaAux.peek().setTipo(tS.getTipoRetorno(idPos));
+			pilaAux.peek().setTipo(tS.getTipoFuncion(idPos));
 		}
 		else {
 			pilaAux.pop();
@@ -348,7 +358,7 @@ else if(U.tipo==R1.tipo)
 	private void accionSemantica71() {
 		aSt.getPila().get(0).setRet(pilaAux.get(1).getRet());
 	}
-
+	
 	/*K-> , id T K1 [repetido]*/
 	private void accionSemantica69() {
 		Variable K1=pilaAux.pop();
@@ -368,7 +378,7 @@ else if(U.tipo==R1.tipo)
 			aSt.getPila().peek().setTipo(T.getTipo());
 		}
 	}
-	
+
 	private void accionSemantica67() {
 		zonaDecl=true;
 		zonaDeclaracion();
@@ -406,7 +416,7 @@ else if(U.tipo==R1.tipo)
 	}
 	private void accionSemantica52() {
 		int idPos=Integer.parseInt(pilaAux.get(4).getAtributo());
-		tS.insertaTipoFuncion(idPos, pilaAux.get(1).getTipo().split("X"), pilaAux.get(3).getTipo());
+		tS.insertaTipoFuncion(idPos, pilaAux.get(1).getTipo().split("x"), pilaAux.get(3).getTipo());
 		aSt.getPila().peek().setRet(pilaAux.get(3).getTipo()); 
 		
 	}
