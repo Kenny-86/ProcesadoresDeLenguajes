@@ -17,53 +17,53 @@ public class AnalizadorSintactico {
 	private AnalizadorLexico aLexico;
 	private GestorErrores gestErr;
 	private Stack<Variable> pila;
-	private final String[][] M= {
+	private final static String[][] M= {
 			// A
-			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "id:T:K", "err", "err", "err", "err", "err", "err", "err", "err", "void", "err", "err", "err", "err"},
+			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "26:id:T:K:67", "err", "err", "err", "err", "err", "err", "err", "err", "void:33", "err", "err", "err", "err"},
 			// B
-			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "S", "err", "err", "for:(:id:D:;:E:;:G:):{:C:}", "err", "S", "if:(:E:):S", "err", "let:id:T:D:;", "S", "err", "S", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "24:S:23", "err", "err", "for:(:id:D:;:E:;:G:):{:C:}:22", "err", "24:S:23", "if:(:E:):S:21", "err", "26:let:id:T:D:;", "24:S:23", "err", "24:S:23", "err", "err", "err", "err", "err", "err", "err"},
 			// C
-			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "B:C", "err", "err", "B:C", "err", "B:C", "B:C", "err", "B:C", "B:C", "err", "B:C", "err", "err", "err", "err", "err", "", "err"},
+			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "24:B:71:C:72", "err", "err", "24:B:71:C:72", "err", "24:B:71:C:72", "24:B:71:C:72", "err", "24:B:71:C:72", "24:B:71:C:72", "err", "24:B:71:C:72", "err", "err", "err", "err", "err", "34", "err"},
 			// D
-			{"err", "err", "err", "err", "err", "err", "", "=:E", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "err", "err", "err", "err", "err", "331", "=:E:231", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
 			// E
-			{"R:E1", "err", "err", "R:E1", "err", "err", "err", "err", "err", "err", "R:E1", "err", "R:E1", "err", "err", "err", "R:E1", "err", "err", "err", "err", "R:E1", "err", "err", "R:E1", "err", "err", "err", "err", "err"},
+			{"R:E1:101", "err", "err", "R:E1:101", "err", "err", "err", "err", "err", "err", "R:E1:101", "err", "R:E1:101", "err", "err", "err", "R:E1:101", "err", "err", "err", "err", "R:E1:101", "err", "err", "R:E1:101", "err", "err", "err", "err", "err"},
 			// E1
-			{"err", "", "err", "err", "", "err", "", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "||:R:E1", "err", "err"},
+			{"err", "331", "err", "err", "331", "err", "331", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "||:R:E1:102", "err", "err"},
 			// F
-			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "function:id:H:(:A:):{:C:}", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "function:id:51:H:(:A:):{:52:C:}:53", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
 			// G
-			{"err", "", "err", "++:id", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "id:=:E", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "34", "err", "++:id:32", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "id:=:E:31", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
 			// H
-			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "T", "err", "err", "err", "T", "err", "err", "err", "err", "T", "err", "err", "err", "err", "T", "err", "void", "err", "err", "err", "err"},
+			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "T:23", "err", "err", "err", "T:23", "err", "err", "err", "err", "T:23", "err", "err", "err", "err", "T:23", "err", "void:33", "err", "err", "err", "err"},
 			// K
-			{"err", "", "err", "err", ",:id:T:K", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "331", "err", "err", ",:id:T:K", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
 			// L
-			{"E:Q", "", "err", "E:Q", "err", "err", "err", "err", "err", "err", "E:Q", "err", "E:Q", "err", "err", "err", "E:Q", "err", "err", "err", "err", "E:Q", "err", "err", "E:Q", "err", "err", "err", "err", "err"},
+			{"E:Q:111", "331", "err", "E:Q:111", "err", "err", "err", "err", "err", "err", "E:Q:111", "err", "E:Q:111", "err", "err", "err", "E:Q:111", "err", "err", "err", "err", "E:Q:111", "err", "err", "E:Q:111", "err", "err", "err", "err", "err"},
 			// P
 			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "B:P", "err", "err", "B:P", "F:P", "B:P", "B:P", "err", "B:P", "B:P", "err", "B:P", "err", "err", "err", "err", "err", "err", ""},
 			// Q
-			{"err", "", "err", "err", ",:E:Q", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "331", "err", "err", ",:E:Q:1111", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
 			// R
-			{"U:R1", "err", "err", "U:R1", "err", "err", "err", "err", "err", "err", "U:R1", "err", "U:R1", "err", "err", "err", "U:R1", "err", "err", "err", "err", "U:R1", "err", "err", "U:R1", "err", "err", "err", "err", "err"},
+			{"U:R1:103", "err", "err", "U:R1:103", "err", "err", "err", "err", "err", "err", "U:R1:103", "err", "U:R1:103", "err", "err", "err", "U:R1:103", "err", "err", "err", "err", "U:R1:103", "err", "err", "U:R1:103", "err", "err", "err", "err", "err"},
 			// R1
-			{"err", "", "err", "err", "", "err", "", "err", "==:U:R1", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "", "err", "err"},
+			{"err", "331", "err", "err", "331", "err", "331", "err", "==:U:R1:104", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "331", "err", "err"},
 			// S
-			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "echo:E:;", "err", "err", "err", "err", "id:S1", "err", "err", "err", "prompt:id:;", "err", "return:X:;", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "echo:E:;:81", "err", "err", "err", "err", "id:84:S1:23", "err", "err", "err", "prompt:id:;:82", "err", "return:X:;:83", "err", "err", "err", "err", "err", "err", "err"},
 			// S1
-			{"(:L:):;", "err", "err", "err", "err", "err", "err", "=:E:;", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
+			{"(:L:):;:92", "err", "err", "err", "err", "err", "err", "=:E:;:91", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
 			// T
-			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "boolean", "err", "err", "err", "float", "err", "err", "err", "err", "int", "err", "err", "err", "err", "string", "err", "err", "err", "err", "err", "err"},
+			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "boolean:43", "err", "err", "err", "float:42", "err", "err", "err", "err", "int:41", "err", "err", "err", "err", "string:44", "err", "err", "err", "err", "err", "err"},
 			// U
-			{"V:U1", "err", "err", "V:U1", "err", "err", "err", "err", "err", "err", "V:U1", "err", "V:U1", "err", "err", "err", "V:U1", "err", "err", "err", "err", "V:U1", "err", "err", "V:U1", "err", "err", "err", "err", "err"},
+			{"V:U1:105", "err", "err", "V:U1:105", "err", "err", "err", "err", "err", "err", "V:U1:105", "err", "V:U1:105", "err", "err", "err", "V:U1:105", "err", "err", "err", "err", "V:U1:105", "err", "err", "V:U1:105", "err", "err", "err", "err", "err"},
 			// U1
-			{"err", "", "+:V:U1", "err", "", "-:V:U1", "", "err", "", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "", "err", "err"},
+			{"err", "331", "+:V:U1:106", "err", "331", "-:V:U1:106", "331", "err", "331", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "331", "err", "err"},
 			// V
-			{"(:E:)", "err", "err", "++:id", "err", "err", "err", "err", "err", "err", "cad", "err", "ent", "err", "err", "err", "id:V1", "err", "err", "err", "err", "real", "err", "err", "veracidad", "err", "err", "err", "err", "err"},
+			{"(:E:):232", "err", "err", "++:id:126", "err", "err", "err", "err", "err", "err", "cad:125", "err", "ent:122", "err", "err", "err", "id:84:V1:23", "err", "err", "err", "err", "real:123", "err", "err", "veracidad:124", "err", "err", "err", "err", "err"},
 			// V1
-			{"(:L:)", "", "", "err", "", "", "", "err", "", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "", "err", "err"},
+			{"(:L:):131", "132", "132", "err", "132", "132", "132", "err", "132", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "132", "err", "err"},
 			// X
-			{"E", "err", "err", "E", "err", "err", "", "err", "err", "err", "E", "err", "E", "err", "err", "err", "E", "err", "err", "err", "err", "E", "err", "err", "E", "err", "err", "err", "err", "err"}
+			{"E:23", "err", "err", "E:23", "err", "err", "331", "err", "err", "err", "E:23", "err", "E:23", "err", "err", "err", "E:23", "err", "err", "err", "err", "E:23", "err", "err", "E:23", "err", "err", "err", "err", "err"}
 	};
 	private final int[][]nRegla= {
 			{ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 20,  0,  0,  0,  0,  0,  0,  0,  0, 21,  0,  0,  0,  0},  // A
@@ -205,6 +205,10 @@ public class AnalizadorSintactico {
 		return pila;
 	}
 	
+	protected void setZona(boolean zona) {
+		aLexico.setZona(zona);
+	}
+	
 	private void rellenarTraductores() {
 		//hacer todos los puts
 		traductorNoTerminales.put("A", 0);
@@ -263,7 +267,5 @@ public class AnalizadorSintactico {
 		traductorTerminales.put("$", 29);
 	}
 
-	public void setZona(boolean zona) {
-		aLexico.setZona(zona);
-	}
+
 }
