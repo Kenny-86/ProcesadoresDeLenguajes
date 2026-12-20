@@ -37,7 +37,7 @@ public class AnalizadorSintactico {
 			// H
 			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "T:23", "err", "err", "err", "T:23", "err", "err", "err", "err", "T:23", "err", "err", "err", "err", "T:23", "err", "void:33", "err", "err", "err", "err"},
 			// K
-			{"err", "331", "err", "err", ",:id:T:K", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "331", "err", "err", ",:id:T:K:69", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
 			// L
 			{"E:Q:111", "331", "err", "E:Q:111", "err", "err", "err", "err", "err", "err", "E:Q:111", "err", "E:Q:111", "err", "err", "err", "E:Q:111", "err", "err", "err", "err", "E:Q:111", "err", "err", "E:Q:111", "err", "err", "err", "err", "err"},
 			// P
@@ -91,21 +91,23 @@ public class AnalizadorSintactico {
 	        {46,  0,  0, 46,  0,  0, 47,  0,  0,  0, 46,  0, 46,  0,  0,  0, 46,  0,  0,  0,  0, 46,  0,  0, 46,  0,  0,  0,  0,  0}   // X
 	};
 	private ArrayList<Integer> parse;
+	private AnalizadorSemantico aSem;
 	private final HashMap<String, Integer> traductorNoTerminales= new HashMap<>();
 	private final HashMap<String, Integer> traductorTerminales= new HashMap<>();
 
-	public AnalizadorSintactico(String dir) {
+	public AnalizadorSintactico(String dir, AnalizadorSemantico aSemantico) {
 		gestErr=new GestorErrores();
 		aLexico=new AnalizadorLexico(dir, gestErr, "TablaSimbolos.txt");
 		pila=new Stack<>();
+		aSem=aSemantico;
 		//rellenarlo 
 		rellenarTraductores();
 		parse= new ArrayList<>();
+		pila.push(new Variable("$", ""));
+		pila.push(axioma);
 	}
 
-
-
-	public ArrayList<Integer>analisisSi() {
+	public void analisisSi() {
 		pila.clear();
 		parse.clear();
 		pila.push(new Variable("$", ""));
@@ -119,20 +121,21 @@ public class AnalizadorSintactico {
 			if (traductorTerminales.containsKey(tope)) { //el tope es terminal
 				pila.pop();
 				if (tope.equals(token.simbolo())) {
+					aSem.pushAux(token);
 					token=(Variable)aLexico.analisisL();
 				}
 				else {
 					gestErr.error9(token.simbolo(), tope);
 				}
 			}
-			else {//el tope no es terminal
+			else if (traductorNoTerminales.containsKey(tope)) {//el tope no es terminal
 				int fila = traductorNoTerminales.get(tope);
-				pila.pop();
 				if(M[fila][columna].contains("err")) {
 					System.out.println(fila+", "+columna);
 					llamadaError(fila);
-					return null;
+					return;
 				}
+				aSem.pushAux(pila.pop());
 				parse.addLast(nRegla[fila][columna]);
 				String consecuente=M[fila][columna];
 				if(!consecuente.isEmpty()) {
@@ -142,14 +145,15 @@ public class AnalizadorSintactico {
 					}
 				}
 			}
+			else {
+				pila.pop();
+				aSem.traductorAcionSem(Integer.parseInt(tope));
+			}
 		}
 		if(!token.simbolo().equals("$")) {
 			gestErr.errorN(token.simbolo());
 		}
-		return parse;
 	}
-
-
 
 	private void llamadaError(int fila) {
 		switch (fila) {
@@ -180,20 +184,26 @@ public class AnalizadorSintactico {
 	}
 
 
-
+/*
 	public static void main() {
 		AnalizadorSintactico aS = new AnalizadorSintactico("ficherotexto.txt");
-		ArrayList<Integer>parse=aS.analisisSi();
-		if (parse ==null) {
+		if (aS.getParse() ==null) {
 			System.out.println("La ejecución devolvió error, consulta el fichero de errores :)");
 		}
 		else {
 		aS.escribirTexto("D");
-		for(Integer ent: parse) {
+		for(Integer ent: aS.getParse()) {
 			aS.escribirTexto(""+ent);
 		}
 		}
 	}
+	*/
+	protected ArrayList<Integer> getParse() {
+		return parse;
+	}
+
+
+
 	private void escribirTexto(String string) {
 		try (FileWriter escritor = new FileWriter("parse.txt", true)) {
 			escritor.write(string + " ");
