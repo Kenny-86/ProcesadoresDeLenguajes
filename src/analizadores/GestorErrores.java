@@ -45,6 +45,11 @@ public class GestorErrores {
 	public void error9(String leido, String esperado) {
 		escribirTexto("Error en la linea "+nLinea+": Error sintáctico: Se leyó el token "+ leido+ " pero se esperaba el token " +esperado+".");
 	}
+	
+	public void error10(String lexema) {
+		escribirTexto("Error en la linea "+nLinea+": Error semántico: Se está intentando inicializar la variable "+lexema+" pero esta ya ha sido declarada previamente.");
+		
+	}
 
 	public void errorP() {
 		escribirTexto("Error en la linea "+nLinea+": Error sintáctico: Se esperaba una sentencia (función, condición, bucle, inicialización o declaración de variable) o una declaración de función.");

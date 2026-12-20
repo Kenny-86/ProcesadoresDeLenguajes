@@ -1,7 +1,7 @@
 package analizadores;
 
-import java.io.FileWriter;
-import java.io.IOException;
+//import java.io.FileWriter;
+//import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Stack;
@@ -203,7 +203,7 @@ public class AnalizadorSintactico {
 	}
 
 
-
+/*
 	private void escribirTexto(String string) {
 		try (FileWriter escritor = new FileWriter("parse.txt", true)) {
 			escritor.write(string + " ");
@@ -211,6 +211,7 @@ public class AnalizadorSintactico {
 			e.printStackTrace();
 		}
 	}
+	*/
 	protected Stack<Variable> getPila(){
 		return pila;
 	}

@@ -252,7 +252,7 @@ public class AnalizadorLexico {
 			case "N": concatenarNumeroEnt(caracter); break;
 			case "D": concatenarNumeroDecimal(caracter); break;
 			case "GT1": 
-				if(Math.abs(entero)>32676) {
+				if(entero>32767) {
 					gestorErr.error7(entero);
 					reiniciarAcumuladores();
 				}
@@ -261,7 +261,7 @@ public class AnalizadorLexico {
 				}
 				break;
 			case "GT2":
-				if(Math.abs(entero+real*Math.pow(10, -contadorDecimal))>117549436.0) {
+				if(entero+real*Math.pow(10, -contadorDecimal)>117549436.0) {
 					gestorErr.error8( entero, real);
 					reiniciarAcumuladores();
 				}
@@ -291,7 +291,7 @@ public class AnalizadorLexico {
 				}
 				else {//palabra reservada
 					return tokenStringPalabraReservada(lexema);
-				}
+				}break;
 			case "GT4": return tokenStringPalabraReservada("suma");
 			case "GT5": return tokenStringPalabraReservada("preIncremento"); 
 			case "GT6": return tokenStringPalabraReservada("resta"); 
@@ -312,11 +312,11 @@ public class AnalizadorLexico {
 			case "GT15": return tokenStringPalabraReservada("abrirLlave"); 
 			case "GT16": return tokenStringPalabraReservada("cerrarLlave"); 
 			case "GT17": return tokenStringPalabraReservada("eof"); 
-			case "E1": gestorErr.error1(caracter); reiniciarAcumuladores(); 
-			case "E2": gestorErr.error2(); reiniciarAcumuladores(); 
-			case "E3": gestorErr.error3(entero, caracter); reiniciarAcumuladores();
-			case "E4": gestorErr.error4(lexema+caracter); reiniciarAcumuladores(); 
-			case "E5": gestorErr.error5(); reiniciarAcumuladores(); 
+			case "E1": gestorErr.error1(caracter); reiniciarAcumuladores(); break;
+			case "E2": gestorErr.error2(); reiniciarAcumuladores(); break;
+			case "E3": gestorErr.error3(entero, caracter); reiniciarAcumuladores();break;
+			case "E4": gestorErr.error4(lexema+caracter); reiniciarAcumuladores(); break;
+			case "E5": gestorErr.error5(); reiniciarAcumuladores(); break;
 			}
 		}
 		return null;

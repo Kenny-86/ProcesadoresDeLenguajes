@@ -36,6 +36,9 @@ public class TablaSimbolos {
 			System.out.println("Error al definir el atributo, código " + r);
 		}
 		r = gestor.createAtributo("Etiqueta", TS_Gestor.DescripcionAtributo.ETIQUETA, TS_Gestor.TipoDatoAtributo.CADENA);
+		if (r != 0) {
+			System.out.println("Error al definir el atributo, código " + r);
+		}
 	}
 	
 	public void crearTPalRes() {
@@ -147,9 +150,9 @@ public class TablaSimbolos {
 		String [] lista = gestor.getValorAtributoLista(pos, "TipoParámetros");
 		int i=0;
 		while (i<lista.length-1){
-			res +=lista[i]+"X";
+			res +=lista[i++]+"X";
 		}
-		res+=res;
+		res+=lista[i];
 	    return res;
 	}
 	public String getTipoRetorno(int pos) {
@@ -159,9 +162,9 @@ public class TablaSimbolos {
 	public void insertaTipoFuncion(int pos, String[] tipoParams, String tipoRet) {
 	    int r = gestor.setTipo(pos, "función");
 	    if (r != 0) System.out.println("setTipo función: error " + r);
-	    r=gestor.setValorAtributoEnt(pos, "NumParametros", tipoParams.length);
+	    r=gestor.setValorAtributoEnt(pos, "NumParámetros", tipoParams.length);
 	    if (r != 0) System.out.println("setNumParametros función: error " + r);
-	    r = gestor.setValorAtributoLista(pos, "TipoParametros", tipoParams);
+	    r = gestor.setValorAtributoLista(pos, "TipoParámetros", tipoParams);
 	    if (r != 0) System.out.println("setTipoParametros: error " + r);
 	    r = gestor.setValorAtributoCad(pos, "TipoRetorno", tipoRet);
 	    if (r != 0) System.out.println("setTipoRetorno: error " + r);
@@ -172,11 +175,5 @@ public class TablaSimbolos {
 		 if (r != 0) System.out.println("setEtiqueta: error " + r);
 	}
 
-
-	//en principio no se usa
-	public String getTipoFuncion(int pos) {
-	    if (!"función".equals(gestor.getTipo(pos))) return null;
-	    return gestor.getValorAtributoCad(pos, "tipoFuncion");
-	}
 	    		
 }

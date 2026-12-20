@@ -2,7 +2,6 @@ package analizadores;
 
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Stack;
 
 import auxiliar.Variable;
@@ -112,7 +111,7 @@ public class AnalizadorSemantico {
 		String idTipo= tS.buscaTipoTS(idPos);
 		if (idTipo.equals("función") && tS.getTipoParams(idPos).equals(pilaAux.pop().getTipo())){
 			pilaAux.pop();
-			pilaAux.peek().setTipo(tS.getTipoFuncion(idPos));
+			pilaAux.peek().setTipo(tS.getTipoRetorno(idPos));
 		}
 		else {
 			pilaAux.pop();
