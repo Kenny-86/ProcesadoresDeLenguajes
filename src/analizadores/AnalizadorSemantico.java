@@ -71,7 +71,7 @@ public class AnalizadorSemantico {
 		case 72: accionSemantica72();break;
 		case 81: accionSemantica81(); break;
 		case 83: accionSemantica83(); break;
-		case 84: accionSemantica84();break;
+		case 84: accionSemantica84(); break;
 		case 91: accionSemantica91(); break;
 		case 92: accionSemantica92(); break;
 		case 101: accionSemantica101();break;
@@ -91,7 +91,6 @@ public class AnalizadorSemantico {
 		case 132: accionSemantica132();break;
 		}
 	}
-
 
 	private void accionSemantica132() {
 		pilaAux.pop();
@@ -317,15 +316,12 @@ else if(U.tipo==R1.tipo)
 			
 		}
 	}
-
-	
 	private void accionSemantica84() {
 		Variable S1=aSt.getPila().peek();
 		Variable id=aSt.getPila().peek();
 		S1.setAtributo(id.getAtributo());
 		aSt.getPila().peek().setTipo(S1.getTipo());
 	}
-	
 	/*
 	 S -> return X; [S.tipo=if (S.ret==X.tipo)
 			then tipo_OK
@@ -432,14 +428,16 @@ else if(U.tipo==R1.tipo)
 	private void accionSemantica52() {
 		int idPos=Integer.parseInt(pilaAux.get(4).getAtributo());
 		tS.insertaTipoFuncion(idPos, pilaAux.get(1).getTipo().split("x"), pilaAux.get(3).getTipo());
+		tS.insertarEtiqueta(Integer.parseInt(pilaAux.peek().getAtributo()));
 		aSt.getPila().peek().setRet(pilaAux.get(3).getTipo()); 
-		
+		zonaDecl=false;
+		zonaDeclaracion();
 	}
 	private void accionSemantica51() {
 		tS.crearTablaLocal();
 		tS.setTsActual(TS_Gestor.Tabla.LOCAL);
 		despL=0;
-		tS.insertarEtiqueta(Integer.parseInt(pilaAux.peek().getAtributo()));
+		
 	}
 
 	private void accionSemantica44() {
@@ -516,6 +514,7 @@ else if(U.tipo==R1.tipo)
 	}
 public void accionSemantica26() {
 	zonaDecl=true;
+	zonaDeclaracion();
 
 }
 	/*
@@ -541,6 +540,7 @@ public void accionSemantica26() {
 				despL+=pilaAux.get(1).getAncho();
 			}
 			zonaDecl=false;
+			zonaDeclaracion();
 		}
 		else {
 			pilaAux.get(4).setTipo("tipo_OK");
@@ -555,7 +555,7 @@ public void accionSemantica26() {
 	}
 	//Accción semantica de tipo sintetizado sencilla
 	private void accionSemantica23() {
-		pilaAux.get(1).setTipo(pilaAux.pop().getTipo());//sintetización del tipe de la pila auxiliar a la pila principal
+		pilaAux.get(1).setTipo(aSt.getPila().pop().getTipo());//sintetización del tipe de la pila auxiliar a la pila principal
 	}
 	
 	private void accionSemantica231() {
@@ -616,11 +616,12 @@ else tipo_Error]
 		tS.setTsActual(TS_Gestor.Tabla.GLOBAL);
 		despG=0;
 		zonaDecl=false;
+		zonaDeclaracion();
 
 	}
 
-	protected boolean getZonaDeclaracion() {
-		return zonaDecl;
+	protected void zonaDeclaracion() {
+		aSt.zonaDecl(zonaDecl); 
 	}
 	
 	private void escribirTexto(String string) {

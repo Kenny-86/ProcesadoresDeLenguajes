@@ -5,25 +5,58 @@ import tslib.*;
 public class TablaSimbolos {
 	private TS_Gestor gestor ;
 	private int cont;
-	
+	private TS_Gestor.Tabla tsActual;
+
 	public TablaSimbolos(String nombreFichero) {
 		cont =0;
 		gestor = new TS_Gestor(nombreFichero);
 		crearTPalRes(); // primero las palabras reservadas
 		crearAtributos();
-		crearTablaGlobal(); // despues la tabla global
 	}
 	
-	
-	public TS_Gestor getGestor() {
-		return gestor;
+	public int getEntrada(String lexema) {
+		return gestor.getEntradaTS(lexema);
 	}
+	public int getEntradaActual(String lexema) {
+		if (tsActual.equals(TS_Gestor.Tabla.LOCAL)) {
+			return gestor.getEntradaTSLocal(lexema);
+		}
+		else {
+			return gestor.getEntradaTSGlobal(lexema);
+		}
+	}
+	
+	public int getPalRes(String lexema) {
+		return gestor.getEntradaTPalabrasReservadas(lexema);
+	}
+	
+	public int addEntrada(String lexema) {
+		if (tsActual.equals(TS_Gestor.Tabla.LOCAL)) {
+			return gestor.addEntradaTSLocal(lexema);
+		}
+		else {
+			return gestor.addEntradaTSGlobal(lexema);
+		}
+	}
+	
+	public int addEntradaGlobal(String lexema) {
+			return gestor.addEntradaTSGlobal(lexema);
+	}
+	
+	public TS_Gestor.Tabla getTsActual() {
+		return tsActual;
+	}
+
+	public void setTsActual(TS_Gestor.Tabla tsActual) {
+		this.tsActual = tsActual;
+	}
+	
 	public void crearAtributos() {
 		int r = gestor.createAtributo("Despl", TS_Gestor.DescripcionAtributo.DIR, TS_Gestor.TipoDatoAtributo.ENTERO);
 		if (r != 0) {
 			System.out.println("Error al definir el atributo, código " + r);
 		}
-		r = gestor.createAtributo("NumParametros", TS_Gestor.DescripcionAtributo.NUM_PARAM, TS_Gestor.TipoDatoAtributo.ENTERO);
+		r = gestor.createAtributo("NumParámetros", TS_Gestor.DescripcionAtributo.NUM_PARAM, TS_Gestor.TipoDatoAtributo.ENTERO);
 		if (r != 0) {
 			System.out.println("Error al definir el atributo, código " + r);
 		}

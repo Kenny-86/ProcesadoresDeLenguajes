@@ -21,7 +21,7 @@ public class AnalizadorSintactico {
 			// A
 			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "26:id:T:K:67", "err", "err", "err", "err", "err", "err", "err", "err", "void:33", "err", "err", "err", "err"},
 			// B
-			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "24:S:23", "err", "err", "for:(:id:D:;:E:;:G:):{:C:}:22", "err", "24:S:23", "if:(:E:):S:21", "err", "26:let:id:T:D:;", "24:S:23", "err", "24:S:23", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "24:S:23", "err", "err", "for:(:id:D:;:E:;:G:):{:C:}:22", "err", "24:S:23", "if:(:E:):S:21", "err", "26:let:id:T:D:;:25", "24:S:23", "err", "24:S:23", "err", "err", "err", "err", "err", "err", "err"},
 			// C
 			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "24:B:71:C:72", "err", "err", "24:B:71:C:72", "err", "24:B:71:C:72", "24:B:71:C:72", "err", "24:B:71:C:72", "24:B:71:C:72", "err", "24:B:71:C:72", "err", "err", "err", "err", "err", "34", "err"},
 			// D
@@ -31,7 +31,7 @@ public class AnalizadorSintactico {
 			// E1
 			{"err", "331", "err", "err", "331", "err", "331", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "||:R:E1:102", "err", "err"},
 			// F
-			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "function:id:51:H:(:A:):{:52:C:}:53", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "26:function:id:51:H:(:A:):{:52:C:}:53", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
 			// G
 			{"err", "34", "err", "++:id:32", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "id:=:E:31", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
 			// H
@@ -97,7 +97,7 @@ public class AnalizadorSintactico {
 
 	public AnalizadorSintactico(String dir, AnalizadorSemantico aSemantico) {
 		gestErr=new GestorErrores();
-		aLexico=new AnalizadorLexico(dir, gestErr, "TablaSimbolos.txt");
+		aLexico=new AnalizadorLexico(dir, gestErr,aSemantico);
 		pila=new Stack<>();
 		aSem=aSemantico;
 		//rellenarlo 
@@ -113,7 +113,7 @@ public class AnalizadorSintactico {
 		pila.push(new Variable("$", ""));
 		pila.push(axioma);
 		//el token nos lo tiene que dar el analizador léxico
-		Variable token = (Variable)aLexico.analisisL();
+		Variable token = new Variable(aLexico.analisisL());
 
 		while(!pila.peek().simbolo().equals("$")) {
 			String tope = pila.peek().simbolo();
@@ -122,7 +122,7 @@ public class AnalizadorSintactico {
 				pila.pop();
 				if (tope.equals(token.simbolo())) {
 					aSem.pushAux(token);
-					token=(Variable)aLexico.analisisL();
+					token=new Variable(aLexico.analisisL());
 				}
 				else {
 					gestErr.error9(token.simbolo(), tope);
@@ -216,8 +216,8 @@ public class AnalizadorSintactico {
 		return pila;
 	}
 	
-	protected void setZona(boolean zona) {
-		aLexico.setZona(zona);
+	protected void zonaDecl(boolean zonaD) {
+		this.aLexico.setZona(zonaD);
 	}
 	
 	private void rellenarTraductores() {

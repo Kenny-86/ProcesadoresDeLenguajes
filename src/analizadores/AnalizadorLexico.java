@@ -7,7 +7,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 import auxiliar.*;
-import tslib.TS_Gestor;
 
 public class AnalizadorLexico {
 	private String direccion;
@@ -19,7 +18,6 @@ public class AnalizadorLexico {
 	private int columnaActual;
 	private int contadorDecimal;
 	private TablaSimbolos tS;
-	private TS_Gestor gestor;
 	private ArrayList<Character> texto;
 	private int cont;
 	private GestorErrores gestorErr ;
@@ -60,7 +58,7 @@ public class AnalizadorLexico {
 			/*11*/{"L","L","L","L","L","L","L","L","L","E2","L","L","L","L","L","L","L","L","L","L"}
 	};
 
-	public AnalizadorLexico(String dir, GestorErrores gestErr, String dirTS) {
+	public AnalizadorLexico(String dir, GestorErrores gestErr, AnalizadorSemantico aSem) {
 		direccion = dir;
 		lexema = "";
 		entero = 0;
@@ -68,12 +66,13 @@ public class AnalizadorLexico {
 		this.fichero = "tokens.txt";
 		new File(fichero).delete();
 		estado = 0;
-		tS=new TablaSimbolos(dirTS);
-		gestor= tS.getGestor();
+		tS=aSem.getTS();
 		texto = lector();
 		cont=0;
 		this.gestorErr = gestErr;
 	}
+
+
 
 	public ArrayList<Character> lector() {
 		File f = new File(direccion);
@@ -200,8 +199,8 @@ public class AnalizadorLexico {
 		tS.escribirTablaGlobal( );
 		return tokenStringPalabraReservada("eof") ;
 	}
-	
-	
+
+	/*
 	public static void main (String[] args) {
 		GestorErrores gestErr = new GestorErrores();
 		AnalizadorLexico aL = new AnalizadorLexico("ficheroTexto.txt", gestErr, "TablaSimbolos.txt");
@@ -212,7 +211,7 @@ public class AnalizadorLexico {
 		}
 		aL.escribirTexto(tk.toString());
 	}
-
+	 */
 
 	private static int obtenerColumna(char c) {
 		if (Character.isLetter(c)) return 0;
@@ -270,11 +269,11 @@ public class AnalizadorLexico {
 				break;
 
 			case "GT3":
-				if (gestor.getEntradaTPalabrasReservadas(lexema) == 0) {
+				if (tS.getPalRes(lexema) == 0) {
 					//identificador
 					if(zonaDeclaracion) {
-						if(gestor.getEntradaTS(lexema)==0) {//identificador nuevo
-							int pos = gestor.addEntradaTSGlobal(lexema);
+						if(tS.getEntradaActual(lexema)==0) {//identificador nuevo
+							int pos = tS.addEntrada(lexema);
 							return tokenStringId(pos);
 						}
 						else {//identificador repetido
@@ -282,9 +281,9 @@ public class AnalizadorLexico {
 						}
 					}
 					else {//zonadecl==false
-						int pos = gestor.getEntradaTS(lexema);
+						int pos = tS.getEntradaActual(lexema);
 						if(pos==0) {//declaracion implicita
-							pos = gestor.addEntradaTSGlobal(lexema);
+							pos = tS.addEntradaGlobal(lexema);
 						}
 						return tokenStringId(pos);
 					}
