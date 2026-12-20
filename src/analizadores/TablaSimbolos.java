@@ -147,5 +147,10 @@ public class TablaSimbolos {
 		case 10: System.out.println("setDirMemoria: la tabla de esa posición no existe"); break;
 		}
 	}
-	
+	public String[] getTipoParams(int pos) {
+	    return gestor.getValorAtributoLista(pos, "tipo de parámetros");
+	}
+	public String getTipoRetorno(int pos) {
+	    return gestor.getValorAtributoCad(pos, "tipo de retorno");
+	}
 }
