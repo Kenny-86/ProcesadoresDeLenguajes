@@ -2,7 +2,7 @@ package auxiliar;
 
 public class Token {
 	private String codToken;
-	private String atributo;
+	protected String atributo;
 	
 	public Token(String codToken, String atributo) {
 		this.codToken=codToken;
