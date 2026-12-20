@@ -250,7 +250,7 @@ else if(U.tipo==R1.tipo)
 		Variable S1=pilaAux.pop();
 		Variable id=pilaAux.pop();
 		S1.setAtributo(id.getAtributo());
-		aSt.getPila().peek().setTipo(S1.getTipo());
+		aSt.getPila().pop().setTipo(S1.getTipo());
 	}
 
 	/*
