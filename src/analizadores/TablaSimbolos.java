@@ -23,6 +23,24 @@ public class TablaSimbolos {
 		if (r != 0) {
 			System.out.println("Error al definir el atributo, código " + r);
 		}
+		int r1 = gestor.createAtributo("numero de parametro", 
+				TS_Gestor.DescripcionAtributo.NUM_PARAM, 
+				TS_Gestor.TipoDatoAtributo.ENTERO);
+		if (r1 != 0) {
+			System.out.println("Error al definir el atributo, código " + r1);
+		}
+		int r2 = gestor.createAtributo("tipo de parámetros", 
+				DescripcionAtributo.TIPO_PARAM, 
+				TS_Gestor.TipoDatoAtributo.LISTA);
+		if (r2 != 0) {
+			System.out.println("Error al definir el atributo, código " + r2);
+		}
+		int r3 = gestor.createAtributo("tipo de retorno", 
+				DescripcionAtributo.TIPO_RET, 
+				TS_Gestor.TipoDatoAtributo.CADENA);
+		if (r3 != 0) {
+			System.out.println("Error al definir el atributo, código " + r3);
+		}
 	}
 	
 	public void crearTPalRes() {
