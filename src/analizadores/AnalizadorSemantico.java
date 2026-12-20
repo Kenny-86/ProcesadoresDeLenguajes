@@ -50,6 +50,7 @@ public class AnalizadorSemantico {
 		case 73: accionSemantica73();break;
 		case 81: accionSemantica81(); break;
 		case 83: accionSemantica83(); break;
+		case 84: accionSemantica84();break;
 		case 91: accionSemantica91(); break;
 		case 101: accionSemantica101();break;
 		case 102: accionSemantica102();break;
@@ -243,6 +244,13 @@ else if(U.tipo==R1.tipo)
 			tS.setDirMemoria(idPos, despG++);
 			
 		}
+	}
+	
+	private void accionSemantica84() {
+		Variable S1=pilaAux.pop();
+		Variable id=pilaAux.pop();
+		S1.setAtributo(id.getAtributo());
+		aSt.getPila().peek().setTipo(S1.getTipo());
 	}
 
 	/*
