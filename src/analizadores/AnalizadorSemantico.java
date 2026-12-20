@@ -34,7 +34,9 @@ public class AnalizadorSemantico {
 		case 25: accionSemantica25(); break; 
 		case 26: accionSemantica26(); break; //Zonadecl=true
 		case 31: accionSemantica31(); break;
+		case 32: accionSemantica32(); break;
 		case 33: accionSemantica33(); break;
+		case 34: accionSemantica34();break;
 		case 41: accionSemantica41(); break;
 		case 42: accionSemantica42(); break;
 		case 43: accionSemantica43(); break;
@@ -367,11 +369,53 @@ else if(U.tipo==R1.tipo)
 		pilaAux.get(1).setAncho(1);
 		pilaAux.pop();
 	}
-
-
+/*G -> ++id [ repetida ]*/
+	private void accionSemantica34(){
+		Variable id=aSt.getPila().pop();
+		aSt.getPila().pop();
+		int idPos=Integer.parseInt(id.getAtributo());
+		String idTipo=tS.buscaTipoTS(idPos);
+		if(idTipo.equals("entero")) {
+			aSt.getPila().peek().setTipo("tipo_ok");
+		}
+		else if(idTipo.equals("vacio")) {
+			tS.setTipo(idPos, "entero");
+			aSt.getPila().peek().setTipo("tipo_ok");
+			tS.setDirMemoria(idPos, despG);
+			despG++;
+		}
+		else {
+			aSt.getPila().peek().setTipo("tipo_Error");
+		}
+	}
+	/*V -> ++ id  [V.tipo=if(BuscaTipoTS(id.pos)==entero) 
+then entero
+else if(BuscaTipoTS(id.pos)==vacio)
+then SetTipoTSG(id.pos, entero) , V.tipo=entero, SetDirMem(despG), despG++
+else tipo_Error)]
+*/
 	private void accionSemantica33() {
 		pilaAux.get(1).setTipo("vacio");
 		pilaAux.pop();
+	}
+	
+	private void accionSemantica32() {
+		Variable id=aSt.getPila().pop();
+		aSt.getPila().pop();
+		int idPos=Integer.parseInt(id.getAtributo());
+		String idTipo=tS.buscaTipoTS(idPos);
+		if(idTipo.equals("entero")) {
+			aSt.getPila().peek().setTipo("entero");
+		}
+		else if(idTipo.equals("vacio")) {
+			tS.setTipo(idPos, "entero");
+			aSt.getPila().peek().setTipo("entero");
+			tS.setDirMemoria(idPos, despG);
+			despG++;
+		}
+		else {
+			aSt.getPila().peek().setTipo("tipo_Error");
+		}
 	}
 
 	private void accionSemantica31() {//Incompleta, falta lo de la memoria
@@ -381,10 +425,10 @@ else if(U.tipo==R1.tipo)
 		id.setTipo(tS.buscaTipoTS(Integer.parseInt(id.getAtributo())));
 		if(!id.getTipo().equals("vacio")) {
 			if(id.getTipo().equals(E.getTipo())){
-				aSt.getPila().peek().setTipo(E.getTipo());
+				aSt.getPila().peek().setTipo("tipo_ok");
 			}
 			else if(E.getTipo().equals("entero")) {
-				aSt.getPila().peek().setTipo(E.getTipo());
+				aSt.getPila().peek().setTipo("tipo_ok");
 				tS.setTipo(Integer.parseInt(id.getAtributo()), "entero");
 				tS.setDirMemoria(Integer.parseInt(id.getAtributo()), despG);
 				despG++;
