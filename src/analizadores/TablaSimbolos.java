@@ -128,8 +128,12 @@ public class TablaSimbolos {
 	}
 
 	public String buscaTipoTS(int posicion) {
-		return gestor.getTipo(posicion);
-	}
+        String res=gestor.getTipo(posicion);
+        if(res==null) {
+            return "vacio";
+        }
+        return res;
+    }
 
 	public void setTipo(int posicion, String tipo) {
 		gestor.setTipo(posicion, tipo);
