@@ -332,7 +332,7 @@ else if(U.tipo==R1.tipo)
 		tS.escribirTablaLocal();
 		tS.destruirTablaLocal();
 		tsActual=TS_Gestor.Tabla.GLOBAL;
-		
+		pilaAux.pop(); pilaAux.pop(); pilaAux.pop(); pilaAux.pop(); pilaAux.pop(); pilaAux.pop(); pilaAux.pop(); pilaAux.pop(); pilaAux.pop();
 	}
 	private void accionSemantica52() {
 		int idPos=Integer.parseInt(pilaAux.get(4).getAtributo());
