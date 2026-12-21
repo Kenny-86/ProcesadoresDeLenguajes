@@ -555,7 +555,7 @@ public void accionSemantica26() {
 	}
 	//Accción semantica de tipo sintetizado sencilla
 	private void accionSemantica23() {
-		pilaAux.get(1).setTipo(aSt.getPila().pop().getTipo());//sintetización del tipe de la pila auxiliar a la pila principal
+		pilaAux.get(1).setTipo(pilaAux.pop().getTipo());//sintetización del tipe de la pila auxiliar a la pila principal
 	}
 	
 	private void accionSemantica231() {

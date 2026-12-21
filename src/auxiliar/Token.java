@@ -8,7 +8,7 @@ public class Token {
 		this.codToken=codToken;
 		this.atributo=atributo;
 	}
-	
+	 
 	public String getCodToken() {
 		return codToken;
 	}
