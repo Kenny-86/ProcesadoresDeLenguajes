@@ -377,6 +377,10 @@ else if(U.tipo==R1.tipo)
 			ret="tipo_Error";
 			gestErr.error83_2();
 		}
+		pilaGet(2).setTipo(ret);
+		pilaAux.pop();
+		pilaAux.pop();
+	}
 
 	/*S -> prompt id;[if(BuscarTipoTs(id.pos)==(entero||cadena||real)
 	then S.tipo=tipo_Ok
