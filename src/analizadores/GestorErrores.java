@@ -127,6 +127,42 @@ public class GestorErrores {
 	public void errorN(String token) {
 		escribirTexto("Error en la linea "+nLinea+" : Error sintáctico: Se leyeron tokens sobrantes a partir del token "+token+".");
 	}
+	
+	public void errorTipo(String tipo1, String tipo2) {
+		escribirTexto("Error en la linea "+nLinea+" : Error semántico: Se están intentando operar un "+tipo1+" y un "+tipo2+" lo cuál no es válido");
+	}
+	
+	public void errorParametros() {
+		escribirTexto("Error en la linea "+nLinea+" : Error semántico: Se está intentando invocar una función sin dar los parámetros correctos");
+	}
+	
+	public void errorFuncion() {
+		escribirTexto("Error en la linea "+nLinea+" : Error semántico: Se está intentando invocar a una función que no existe");
+	}
+	
+	public void errorPreIncremento() {
+		escribirTexto("Error en la linea "+nLinea+" : Error semántico: Se está intentando hacer un preincremento de una variable no entera lo cual no es válido");
+	}
+	
+	public void error21() {
+        escribirTexto("Error en la linea "+nLinea+" : Error semántico: La expresión dentro de la condición no es lógica.");
+    }
+	
+    public void error22() {
+        escribirTexto("Error en la linea "+nLinea+" : Error semántico: La actualización del contador no es válida, debe ser un preutoincremento, asignación sencilla o nada.");
+    }
+    
+    public void error91() {
+        escribirTexto("Error en la linea "+nLinea+" : Error semántico: Asignacion de variable erronea (no coinciden los tipos)");
+    }
+
+    public void error80() {
+        escribirTexto("Error en la linea "+nLinea+" : Error semántico: Variable de tipo distinto a cadena, entero o real");
+    }
+
+    public void errorCuerpoFuncion() {
+        escribirTexto("Error en la linea "+nLinea+" : Error semántico: Cuerpo de funcion con errores");
+    }
 
 	private void escribirTexto(String string) {
 		try (FileWriter escritor = new FileWriter(fichero, true)) {
@@ -138,4 +174,3 @@ public class GestorErrores {
 
 
 }
-
