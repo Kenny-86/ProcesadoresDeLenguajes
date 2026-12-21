@@ -75,6 +75,7 @@ public class AnalizadorSemantico {
 		case 71: accionSemantica71();break;
 		case 72: accionSemantica72();break;
 		case 81: accionSemantica81(); break;
+		case 82: accionSemantica82(); break;
 		case 83: accionSemantica83(); break;
 		case 84: accionSemantica84(); break;
 		case 91: accionSemantica91(); break;
@@ -320,7 +321,11 @@ else if(U.tipo==R1.tipo)
 			pilaAux.peek()	.setTipo("tipo_OK");
 			tS.setTipo(idPos, "entero");
 			tS.setDirMemoria(idPos, despG++);
-			
+		}
+		else {
+			pilaAux.pop();
+			pilaAux.peek().setTipo("tipo_Error");
+			//llamada al gestor de errores
 		}
 	}
 	private void accionSemantica84() {
@@ -335,15 +340,41 @@ else if(U.tipo==R1.tipo)
 	private void accionSemantica83() {
 		pilaAux.pop();
 		String ret;
-		if(pilaGet(2).getRet().equals(pilaAux.pop().getTipo())) {
-			ret="tipo_OK";
-		}
-		else {
+		System.out.println(gestErr.getLinea());
+		if(pilaGet(1).getRet()==null || !pilaGet(1).getRet().equals(pilaAux.pop().getTipo())) {
 			ret="tipo_Error";
 		}
-		pilaGet(2).setTipo(ret);
+		else {
+			ret="tipo_OK";
+		}
+		pilaGet(1).setTipo(ret);
 		pilaAux.pop();
 	}
+	
+	/*S -> prompt id;[if(BuscarTipoTs(id.pos)==(entero||cadena||real)
+	then S.tipo=tipo_Ok
+	else if(BuscaTipoTS(id.pos)==vacio)
+	then SetTipoTSG(id.pos, entero), SetDirMem(despG), despG++, S.tipo=tipo_Ok
+	else tipo_error]
+	*/
+	    private void accionSemantica82() {
+	        pilaAux.pop();
+	        Variable id=pilaAux.pop();
+	        int idPos=Integer.parseInt(id.getAtributo());
+	        pilaAux.pop();
+	        if(tS.buscaTipoTS(idPos).equals("entero")||tS.buscaTipoTS(idPos).equals("cadena")||tS.buscaTipoTS(idPos).equals("real")) {
+	            pilaAux.peek().setTipo("tipo_OK");
+	        }
+	        else if(tS.buscaTipoTS(idPos).equals("vacio")) {
+	            tS.setTipo(idPos, "entero");
+	            tS.setDirMemoria(idPos, despG++);
+	            pilaAux.peek().setTipo("tipo_OK");
+	        }
+	        else {
+	            pilaAux.peek().setTipo("tipo_Error");
+	            //llamada al gestor de errores
+	        }
+	    }
 	/*
 	S -> echo E; [S.tipo=if(E.tipo==(cadena|| entero || real))
 		then tipo_OK
@@ -378,7 +409,8 @@ else if(U.tipo==R1.tipo)
 	}
 	
 	private void accionSemantica71() {
-		aSt.getPila().peek().setRet(pilaGet(1).getRet());
+		
+		aSt.getPila().peek().setRet(pilaGet(2).getRet());
 	}
 	
 	/*K-> , id T K1 [repetido]*/
@@ -392,7 +424,7 @@ else if(U.tipo==R1.tipo)
 		tS.setDirMemoria(idPos, despL);
 		despL+=T.getAncho();
 		if(!K1.getTipo().equals("vacio")) {
-			pilaAux.peek().setTipo(T.getTipo()+"x"+K1.getTipo());
+			pilaAux.peek().setTipo(T.getTipo()+"X"+K1.getTipo());
 		}
 		else {
 			pilaAux.peek().setTipo(T.getTipo());
@@ -408,7 +440,7 @@ else if(U.tipo==R1.tipo)
 		tS.setDirMemoria(idPos, despL);
 		despL+=T.getAncho();
 		if(!K.getTipo().equals("vacio")) {
-			pilaAux.peek().setTipo(T.getTipo()+"x"+K.getTipo());
+			pilaAux.peek().setTipo(T.getTipo()+"X"+K.getTipo());
 		}
 		else {
 			pilaAux.peek().setTipo(T.getTipo());
@@ -432,7 +464,7 @@ else if(U.tipo==R1.tipo)
 	}
 	private void accionSemantica52() {
 		int idPos=Integer.parseInt(pilaGet(5).getAtributo());
-		tS.insertaTipoFuncion(idPos, pilaGet(2).getTipo().split("x"), pilaGet(4).getTipo());
+		tS.insertaTipoFuncion(idPos,pilaGet(2).getTipo().split("X"), pilaGet(4).getTipo());
 		tS.insertarEtiqueta(Integer.parseInt(pilaGet(5).getAtributo()));
 		aSt.getPila().peek().setRet(pilaGet(4).getTipo()); 
 	}
@@ -486,7 +518,7 @@ else if(U.tipo==R1.tipo)
 		}
 		else {
 			pilaAux.peek().setTipo("tipo_Error");
-			//llamada al gestor de errores
+			gestErr.errorPreIncremento();
 		}
 	}
 	
@@ -512,6 +544,7 @@ else if(U.tipo==R1.tipo)
 		}
 		else{
 			pilaAux.peek().setTipo("tipo_Error");
+			gestErr.errorTipo(id.getTipo(), E.getTipo());
 		}
 	}
 	
@@ -555,7 +588,7 @@ public void accionSemantica26() {
 		}
 		else {
 			pilaAux.peek().setTipo("tipo_Error");
-			//llamada al gestor de errores
+			gestErr.errorTipo(t.getTipo(), d.getTipo());
 		}
 	}
 	/*
@@ -597,11 +630,22 @@ else tipo_Error]
 		String d = pilaGet(7).getTipo();
 		String e = pilaGet(5).getTipo();
 		String g = pilaGet(3).getTipo();
-		if((d.equals(idTipo)|| d.equals("vacio")) && e.equals("lógico")&&g.equals("tipo_OK")) {
-			pilaGet(11).setTipo(pilaAux.peek().getTipo());
+		if((d.equals(idTipo)|| d.equals("vacio"))) {
+			if(e.equals("lógico")) {
+				if(g.equals("tipo_OK")) {
+					pilaGet(11).setTipo(pilaAux.peek().getTipo());
+				}
+				pilaGet(11).setTipo("tipo_Error");
+				gestErr.error22();
+			}
+			else {
+				pilaGet(11).setTipo("tipo_Error");
+				gestErr.error21();
+			}
 		}
 		else {
 			pilaGet(11).setTipo("tipo_Error");
+			gestErr.errorTipo(idTipo, d);
 		}
 		pilaAux.pop();pilaAux.pop();pilaAux.pop();pilaAux.pop();pilaAux.pop();pilaAux.pop();pilaAux.pop();pilaAux.pop();pilaAux.pop();pilaAux.pop();pilaAux.pop();
 	}
@@ -620,6 +664,7 @@ else tipo_Error]
 		}
 		else {
 			pilaAux.peek().setTipo("tipo_Error");
+			gestErr.error21();
 		}
 	}
 	/*
