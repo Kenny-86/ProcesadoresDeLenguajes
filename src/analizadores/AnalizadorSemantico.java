@@ -349,7 +349,7 @@ else if(U.tipo==R1.tipo)
 		else {
 			pilaAux.pop();
 			pilaAux.peek().setTipo("tipo_Error");
-			//llamada al gestor de errores
+			gestErr.error91();
 		}
 	}
 	private void accionSemantica84() {
@@ -396,7 +396,7 @@ else if(U.tipo==R1.tipo)
 		}
 		else {
 			pilaAux.peek().setTipo("tipo_Error");
-			//llamada al gestor de errores
+			gestErr.error80();
 		}
 	}
 	/*
@@ -413,6 +413,7 @@ else if(U.tipo==R1.tipo)
 		}
 		else {
 			pilaAux.peek().setTipo("tipo_Error");
+			gestErr.error80();
 		}
 	}
 
@@ -479,7 +480,7 @@ else if(U.tipo==R1.tipo)
 	private void accionSemantica53() {
 		pilaAux.pop();
 		if(pilaAux.pop().getTipo().equals("tipo_Error")) {
-			//llamada al gestor de errores
+			gestErr.errorCuerpoFuncion();
 		}
 		tS.escribirTablaLocal();
 		tS.destruirTablaLocal();
