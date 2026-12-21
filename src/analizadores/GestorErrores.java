@@ -143,8 +143,14 @@ public class GestorErrores {
 		escribirTexto("Error en la linea "+nLinea+" : Error semántico: La actualización del contador no es válida, debe ser un preutoincremento, asignación sencilla o nada.");
 
 	}
-	public void errorTipo(String tipo1, String tipo2) {
+	public void errorAsig(String tipo1, String tipo2) {
+		escribirTexto("Error en la linea "+nLinea+" : Error semántico: Se está intentando asignar un "+tipo2+" a un "+tipo2+" lo cuál no es válido.");
+	}
+	public void errorOp(String tipo1, String tipo2) {
 		escribirTexto("Error en la linea "+nLinea+" : Error semántico: Se están intentando operar un "+tipo1+" y un "+tipo2+" lo cuál no es válido.");
+	}
+	public void errorCmp(String tipo1, String tipo2) {
+		escribirTexto("Error en la linea "+nLinea+" : Error semántico: Se está intentando comparar un "+tipo1+" con un "+tipo2+" lo cuál no es válido.");
 	}
 	public void errorPreIncremento() {
 		escribirTexto("Error en la linea "+nLinea+" : Error semántico: Se está intentando hacer un preincremento de una variable no entera lo cual no es válido.");
@@ -163,7 +169,7 @@ public class GestorErrores {
     }
 
     public void errorCuerpoFuncion() {
-        escribirTexto("Error en la linea "+nLinea+" : Error semántico: El cuerpo de la funció contiene errores.");
+        escribirTexto("Error en la linea "+nLinea+" : Error semántico: El cuerpo de la función contiene errores.");
     }
 	public void error83_1(String ret, String tipo) {
 		escribirTexto("Error en la linea "+nLinea+" : Error semántico: Se está intentando devolver un "+tipo+" pero se esperaba un "+ret+".");

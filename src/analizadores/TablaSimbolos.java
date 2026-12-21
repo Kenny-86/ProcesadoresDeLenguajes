@@ -187,6 +187,8 @@ public class TablaSimbolos {
 		String res="";
 		String [] lista = gestor.getValorAtributoLista(pos, "TipoParámetros");
 		int i=0;
+		if (lista==null)
+			return"vacio";
 		while (i<lista.length-1){
 			res +=lista[i++]+"X";
 		}
@@ -200,10 +202,17 @@ public class TablaSimbolos {
 	public void insertaTipoFuncion(int pos, String[] tipoParams, String tipoRet) {
 	    int r = gestor.setTipo(pos, "función");
 	    if (r != 0) System.out.println("setTipo función: error " + r);
+
+		if(tipoParams[0].equals("vacio")) {
+			r=gestor.setValorAtributoEnt(pos, "NumParámetros", 0);
+		    if (r != 0) System.out.println("setNumParametros función: error " + r);
+		}
+		else {
 	    r=gestor.setValorAtributoEnt(pos, "NumParámetros", tipoParams.length);
 	    if (r != 0) System.out.println("setNumParametros función: error " + r);
 	    r = gestor.setValorAtributoLista(pos, "TipoParámetros", tipoParams);
 	    if (r != 0) System.out.println("setTipoParametros: error " + r);
+		}
 	    r = gestor.setValorAtributoCad(pos, "TipoRetorno", tipoRet);
 	    if (r != 0) System.out.println("setTipoRetorno: error " + r);
 	   

@@ -146,7 +146,7 @@ public class AnalizadorSintactico {
 					}
 				}
 			}
-			else {
+			else {//accion semantica
 				pila.pop();
 				aSem.traductorAcionSem(Integer.parseInt(tope));
 			}
