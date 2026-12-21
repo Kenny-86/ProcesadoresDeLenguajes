@@ -23,6 +23,7 @@ public class AnalizadorLexico {
 	private GestorErrores gestorErr ;
 	private int longiCadena;
 	private boolean zonaDeclaracion;
+	private int nLinea;
 	/* Columnas: 0 letra, 1 digito, 2 '_', 3 '+', 4 '-', 5 '|', 6 '=', 7 '*', 8 '/',
 	 * 9 EOF, 10 '"', 11 blanco/tab/salto, 12 ',', 13 ';', 14 '(', 15 ')', 16 '{', 17 '}',
 	 * 18 '.', 19 otro.
@@ -70,6 +71,7 @@ public class AnalizadorLexico {
 		texto = lector();
 		cont=0;
 		this.gestorErr = gestErr;
+		nLinea=1;
 	}
 
 
@@ -196,7 +198,6 @@ public class AnalizadorLexico {
 		estado = (estadoSiguiente >= 12) ? 0 : estadoSiguiente;
 		//anl.ejecutarAcciones("GT17", ' ', gestorErr);
 
-		tS.escribirTablaGlobal( );
 		return tokenStringPalabraReservada("eof") ;
 	}
 
@@ -278,10 +279,11 @@ public class AnalizadorLexico {
 						}
 						else {//identificador repetido
 							gestorErr.error10(lexema);//el identificador se está creando dos veces
+							reiniciarAcumuladores();
 						}
 					}
 					else {//zonadecl==false
-						int pos = tS.getEntradaActual(lexema);
+						int pos = tS.getEntrada(lexema);
 						if(pos==0) {//declaracion implicita
 							pos = tS.addEntradaGlobal(lexema);
 						}

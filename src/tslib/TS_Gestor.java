@@ -9,7 +9,7 @@ import java.util.Iterator;
 import java.util.Map.Entry;
 
 /**
- * Gestiona las tablas de símbolos.
+ * Gestiona las tablas de sï¿½mbolos.
  * 
  * @author Carolina Garza Bravo
  */
@@ -28,7 +28,7 @@ public class TS_Gestor {
 	 */
 	private TS palabras_reservadas;
 	/**
-	 * Número de tablas totales creadas.
+	 * Nï¿½mero de tablas totales creadas.
 	 */
 	private int num_tablas;
 	/**
@@ -44,7 +44,7 @@ public class TS_Gestor {
 	 */
 	private boolean debug;
 	/**
-	 * Fichero en el cual se escribirá.
+	 * Fichero en el cual se escribirï¿½.
 	 */
 	private FileWriter	fich;
 	
@@ -53,31 +53,31 @@ public class TS_Gestor {
 	 */
 	public enum DescripcionAtributo {
 		/**
-		 * Dirección o desplazamiento del identificador.
+		 * Direcciï¿½n o desplazamiento del identificador.
 		 */
 		DIR,
 		/**
-		 * Número de parámetros de una función.
+		 * Nï¿½mero de parï¿½metros de una funciï¿½n.
 		 */
 		NUM_PARAM,
 		/**
-		 * Tipo de los parámetros de una función.
+		 * Tipo de los parï¿½metros de una funciï¿½n.
 		 */
 		TIPO_PARAM,
 		/**
-		 * Modo de los parámetros de una función.
+		 * Modo de los parï¿½metros de una funciï¿½n.
 		 */
 		MODO_PARAM,
 		/**
-		 * Tipo de retorno de una función.
+		 * Tipo de retorno de una funciï¿½n.
 		 */
 		TIPO_RET,
 		/**
-		 * Nombre secundario de la función.
+		 * Nombre secundario de la funciï¿½n.
 		 */
 		ETIQUETA,
 		/**
-		 * Si la variable es un parámetro de una función o no.
+		 * Si la variable es un parï¿½metro de una funciï¿½n o no.
 		 */
 		PARAM,
 		/**
@@ -101,7 +101,7 @@ public class TS_Gestor {
 		 */
 		LISTA};
 	/**
-	 * Tipos de tablas de símbolos.
+	 * Tipos de tablas de sï¿½mbolos.
 	 */
 	public enum Tabla {
 		/**
@@ -118,8 +118,8 @@ public class TS_Gestor {
 		LOCAL};
 	
 	/**
-	 * Crea el gestor de tablas de símbolos.
-	 * @param nombre_fichero Fichero en el que se escribirán las tablas cuando se necesite.
+	 * Crea el gestor de tablas de sï¿½mbolos.
+	 * @param nombre_fichero Fichero en el que se escribirï¿½n las tablas cuando se necesite.
 	 */
 	public TS_Gestor(String nombre_fichero) {
 		num_tablas=0;
@@ -149,7 +149,7 @@ public class TS_Gestor {
 	
 	/**
 	 * Crea la tabla de palabras reservadas
-	 * @return 0 si todo ha ido bien o 1 si se está intentando crear una tabla de palabras reservadas
+	 * @return 0 si todo ha ido bien o 1 si se estï¿½ intentando crear una tabla de palabras reservadas
 	 * cuando ya existe una.
 	 */
 	public int createTPalabrasReservadas() {
@@ -171,7 +171,7 @@ public class TS_Gestor {
 	
 	/**
 	 * Crea la tabla global.
-	 * @return 0 si todo ha ido bien, 1 si se está intentando crear una tabla que ya existe, 2 si no se ha
+	 * @return 0 si todo ha ido bien, 1 si se estï¿½ intentando crear una tabla que ya existe, 2 si no se ha
 	 * declarado la tabla de palabras reservadas antes o 3 si no se han definido los atributos.
 	 */
 	public int createTSGlobal() {
@@ -243,10 +243,10 @@ public class TS_Gestor {
 	/**
 	 * Define un atributo.
 	 * @param nombre_atr Nombre del atributo.
-	 * @param tipo_des Descripción del atributo.
+	 * @param tipo_des Descripciï¿½n del atributo.
 	 * @param tipo_valor Tipo de dato del atributo.
-	 * @return 0 si todo ha salido bien, 4 si se está definiendo un atributo ya definido, 11 si se quiere utilizar
-	 * un nombre para un atributo que ya está asignado a otro atributo o 13 si el nombre del atributo no es válido.
+	 * @return 0 si todo ha salido bien, 4 si se estï¿½ definiendo un atributo ya definido, 11 si se quiere utilizar
+	 * un nombre para un atributo que ya estï¿½ asignado a otro atributo o 13 si el nombre del atributo no es vï¿½lido.
 	 */
 	public int createAtributo(String nombre_atr,DescripcionAtributo tipo_des,TipoDatoAtributo tipo_valor) {
 		int res=0;
@@ -318,24 +318,24 @@ public class TS_Gestor {
 		}
 		if(debug) {
 			if(res==4) {
-				System.out.println("Se está intentando definir un atributo ya definido.");
+				System.out.println("Se estÃ¡ intentando definir un atributo ya definido.");
 			}
 			if(res==11) {
-				System.out.println("Se está intentando definir un atributo con un nombre que ya está asignado "
+				System.out.println("Se estÃ¡ intentando definir un atributo con un nombre que ya estÃ¡ asignado "
 						+ "a otro atributo.");
 			}
 			if(res==13) {
-				System.out.println("El nombre del atributo no es válido.");
+				System.out.println("El nombre del atributo no es vÃ¡lido.");
 			}
 		}
 		return res;
 	}
 	
 	/**
-	 * Añade una entrada a la tabla de palabras reservadas.
+	 * Aï¿½ade una entrada a la tabla de palabras reservadas.
 	 * @param lex Palabra reservada.
-	 * @return La posición en la que se ha añadido, 0 si la tabla de palabras reservadas no existe o
-	 * si la palabra reservada a añadir ya está en la tabla de palabras reservadas.
+	 * @return La posiciï¿½n en la que se ha aï¿½adido, 0 si la tabla de palabras reservadas no existe o
+	 * si la palabra reservada a aï¿½adir ya estï¿½ en la tabla de palabras reservadas.
 	 */
 	public int addEntradaTPalabrasReservadas(String lex) {
 		if(palabras_reservadas!=null) {
@@ -343,8 +343,8 @@ public class TS_Gestor {
 		}
 		else {
 			if(debug) {
-				System.out.println("Se está intentando añadir una entrada en la tabla de palabras reservadas "
-						+ "cuando la tabla no existe o cuando la palabra reservada ya está en la tabla de"
+				System.out.println("Se estÃ¡ intentando aÃ±adir una entrada en la tabla de palabras reservadas "
+						+ "cuando la tabla no existe o cuando la palabra reservada ya estï¿½ en la tabla de"
 						+ "palabras reservadas.");
 			}
 			return 0;
@@ -352,10 +352,10 @@ public class TS_Gestor {
 	}
 	
 	/**
-	 * Añade una entrada a la tabla global.
+	 * Aï¿½ade una entrada a la tabla global.
 	 * @param lex Lexema del identificador.
-	 * @return La posición en la que se ha añadido, 0 si la tabla global no existe o si el identificador a añadir
-	 * ya está en la tabla de símbolos global.
+	 * @return La posiciï¿½n en la que se ha aï¿½adido, 0 si la tabla global no existe o si el identificador a aï¿½adir
+	 * ya estï¿½ en la tabla de sï¿½mbolos global.
 	 */
 	public int addEntradaTSGlobal(String lex) {
 		if(global!=null) {
@@ -363,18 +363,18 @@ public class TS_Gestor {
 		}
 		else {
 			if(debug) {
-				System.out.println("Se está intentando añadir una entrada en la tabla global cuando la tabla "
-						+ "no existe o cuando el identificador ya está en la tabla global.");
+				System.out.println("Se estÃ¡ intentando aÃ±adir una entrada en la tabla global cuando la tabla "
+						+ "no existe o cuando el identificador ya estÃ¡ en la tabla global.");
 			}
 			return 0;
 		}
 	}
 	
 	/**
-	 * Añade una entrada a la tabla local.
+	 * Aï¿½ade una entrada a la tabla local.
 	 * @param lex Lexema del identificador.
-	 * @return La posición en la que se ha añadido, 0 si la tabla local lo existe o si el identificador a añadir ya
-	 * está en la tabla de símbolos local.
+	 * @return La posiciï¿½n en la que se ha aï¿½adido, 0 si la tabla local lo existe o si el identificador a aï¿½adir ya
+	 * estï¿½ en la tabla de sï¿½mbolos local.
 	 */
 	public int addEntradaTSLocal(String lex) {
 		if(local!=null) {
@@ -382,8 +382,8 @@ public class TS_Gestor {
 		}
 		else {
 			if(debug) {
-				System.out.println("Se está intentando añadir una entrada en la tabla local cuando la tabla "
-						+ "no existe o cuando el identificador ya está en la tabla local.");
+				System.out.println("Se estÃ¡ intentando aÃ±adir una entrada en la tabla local cuando la tabla "
+						+ "no existe o cuando el identificador ya estÃ¡ en la tabla local.");
 			}
 			return 0;
 		}
@@ -392,8 +392,8 @@ public class TS_Gestor {
 	/**
 	 * Busca en la tabla de palabras reservadas una palabra reservada.
 	 * @param lex Palabra Reservada
-	 * @return La posición de la palabra reservada o 0 si no se ha encontrado. También devuelve 0 si la tabla
-	 * de palabras reservadas no está creada.
+	 * @return La posiciï¿½n de la palabra reservada o 0 si no se ha encontrado. Tambiï¿½n devuelve 0 si la tabla
+	 * de palabras reservadas no estï¿½ creada.
 	 */
 	public int getEntradaTPalabrasReservadas(String lex) {
 		if(palabras_reservadas!=null) {
@@ -401,7 +401,7 @@ public class TS_Gestor {
 		}
 		else {
 			if(debug) {
-				System.out.println("Se está intentando obtener una entrada de la tabla de palabras reservadas "
+				System.out.println("Se estÃ¡ intentando obtener una entrada de la tabla de palabras reservadas "
 						+ "cuando la tabla no existe.");
 			}
 			return 0;
@@ -411,8 +411,8 @@ public class TS_Gestor {
 	/**
 	 * Busca en la tabla global un identificador.
 	 * @param lex Lexema del identificador.
-	 * @return La posición del identificador en la tabla global o 0 si no se ha encontrado. También devuelve 0
-	 * si la tabla global no está creada.
+	 * @return La posiciï¿½n del identificador en la tabla global o 0 si no se ha encontrado. Tambiï¿½n devuelve 0
+	 * si la tabla global no estï¿½ creada.
 	 */
 	public int getEntradaTSGlobal(String lex) {
 		if(global!=null) {
@@ -420,7 +420,7 @@ public class TS_Gestor {
 		}
 		else {
 			if(debug) {
-				System.out.println("Se está intentando obtener una entrada de la tabla global cuando la tabla "
+				System.out.println("Se estÃ¡ intentando obtener una entrada de la tabla global cuando la tabla "
 						+ "no existe.");
 			}
 			return 0;
@@ -430,8 +430,8 @@ public class TS_Gestor {
 	/**
 	 * Busca en la tabla local un identificador.
 	 * @param lex Lexema del identificador.
-	 * @return La posición del identificador en la tabla local o 0 si no se ha encontrado. También devuelve 0 si
-	 * la tabla local no está creada.
+	 * @return La posiciï¿½n del identificador en la tabla local o 0 si no se ha encontrado. Tambiï¿½n devuelve 0 si
+	 * la tabla local no estï¿½ creada.
 	 */
 	public int getEntradaTSLocal(String lex) {
 		if(local!=null) {
@@ -439,7 +439,7 @@ public class TS_Gestor {
 		}
 		else {
 			if(debug) {
-				System.out.println("Se está intentando obtener una entrada de la tabla local cuando la tabla "
+				System.out.println("Se estÃ¡ intentando obtener una entrada de la tabla local cuando la tabla "
 						+ "no existe.");
 			}
 			return 0;
@@ -449,8 +449,8 @@ public class TS_Gestor {
 	/**
 	 * Busca en la tabla global y local (si existe).
 	 * @param lex Lexema del identificador.
-	 * @return La posición del identificador en la tabla en la que está o 0 si no se ha encontrado. También
-	 * devuelve 0 si la tabla global no está creada.
+	 * @return La posiciï¿½n del identificador en la tabla en la que estï¿½ o 0 si no se ha encontrado. Tambiï¿½n
+	 * devuelve 0 si la tabla global no estï¿½ creada.
 	 */
 	public int getEntradaTS(String lex) {
 		if(global!=null) {
@@ -469,7 +469,7 @@ public class TS_Gestor {
 		}
 		else {
 			if(debug) {
-				System.out.println("Se está intentando obtener una entrada de cualquier tabla cuando la tabla"
+				System.out.println("Se estÃ¡ intentando obtener una entrada de cualquier tabla cuando la tabla"
 						+ "global no existe.");
 			}
 			return 0;
@@ -477,24 +477,24 @@ public class TS_Gestor {
 	}
 	
 	/**
-	 * Añade el tipo de un identificador y añade los atributos pertinentes. Si el tipo es entero, cadena,
-	 * real, lógico, puntero o vector se añadirán los atributos dirección y param. Si el tipo es función o
-	 * procedimiento se añadirán los atributos número de parámetros, tipo de parámetros, modo de parámetros,
-	 * tipo de retorno y etiqueta. En cualquier caso, se añadirán los atributos OTROS si se han definido.
-	 * @param pos Posición del identificador.
-	 * @param tipo_id Tipo que se le quiere poner al identificador. Los tipos posibles son: función,
-	 * procedimiento, entero, cadena, real, lógico, puntero y vector.
-	 * @return 0 si todo ha salido bien, 5 si la posición no es correcta, 6 si el tipo no es correcto, 7 si
-	 * el tipo ya existía o 10 si la tabla en la que estaría el identificador no existe o 12 si se intenta añadir
-	 * el tipo función a un identificador de la tabla local.
+	 * Aï¿½ade el tipo de un identificador y aï¿½ade los atributos pertinentes. Si el tipo es entero, cadena,
+	 * real, lï¿½gico, puntero o vector se aï¿½adirï¿½n los atributos direcciï¿½n y param. Si el tipo es funciï¿½n o
+	 * procedimiento se aï¿½adirï¿½n los atributos nï¿½mero de parï¿½metros, tipo de parï¿½metros, modo de parï¿½metros,
+	 * tipo de retorno y etiqueta. En cualquier caso, se aï¿½adirï¿½n los atributos OTROS si se han definido.
+	 * @param pos Posiciï¿½n del identificador.
+	 * @param tipo_id Tipo que se le quiere poner al identificador. Los tipos posibles son: funciï¿½n,
+	 * procedimiento, entero, cadena, real, lï¿½gico, puntero y vector.
+	 * @return 0 si todo ha salido bien, 5 si la posiciï¿½n no es correcta, 6 si el tipo no es correcto, 7 si
+	 * el tipo ya existï¿½a o 10 si la tabla en la que estarï¿½a el identificador no existe o 12 si se intenta aï¿½adir
+	 * el tipo funciï¿½n a un identificador de la tabla local.
 	 */
 	public int setTipo(int pos,String tipo_id) {
 		int res=0;
-		if(pos>0) { //Está en la tabla global
+		if(pos>0) { //Estï¿½ en la tabla global
 			if(global!=null) {
 				res=global.setTipo(pos,tipo_id);
 				if(tipo_id.equals("entero")||tipo_id.equals("cadena")||tipo_id.equals("real")||
-						tipo_id.equals("lógico")||tipo_id.equals("puntero")||tipo_id.equals("vector")) {
+						tipo_id.equals("lÃ³gico")||tipo_id.equals("puntero")||tipo_id.equals("vector")) {
 					Iterator<Entry<String,Entry<DescripcionAtributo,TipoDatoAtributo>>> it=atributos_def.entrySet().iterator();
 					while(it.hasNext()) {
 						Entry<String,Entry<DescripcionAtributo,TipoDatoAtributo>> atrb=it.next();
@@ -524,15 +524,15 @@ public class TS_Gestor {
 				res=10;
 			}
 		}
-		else { //Está en la tabla local
+		else { //Estï¿½ en la tabla local
 			if(local!=null) {
-				if(tipo_id.equals("función")) {
+				if(tipo_id.equals("funciÃ³n")) {
 					res=12;
 				}
 				else {
 					local.setTipo(pos,tipo_id);
 					if(tipo_id.equals("entero")||tipo_id.equals("cadena")||tipo_id.equals("real")||
-							tipo_id.equals("lógico")||tipo_id.equals("puntero")||tipo_id.equals("vector")) {
+							tipo_id.equals("lÃ³gico")||tipo_id.equals("puntero")||tipo_id.equals("vector")) {
 						Iterator<Entry<String,Entry<DescripcionAtributo,TipoDatoAtributo>>> it=atributos_def.entrySet().iterator();
 						while(it.hasNext()) {
 							Entry<String,Entry<DescripcionAtributo,TipoDatoAtributo>> atrb=it.next();
@@ -551,19 +551,19 @@ public class TS_Gestor {
 		}
 		if(debug) {
 			if(res==12) {
-				System.out.println("Esta librería no permite lenguajes con anidación de funciones.");
+				System.out.println("Esta librerÃ­a no permite lenguajes con anidaciÃ³n de funciones.");
 			}
 			if(res==10) {
 				System.out.println("La tabla a la que se quiere acceder no existe.");
 			}
 			if(res==5) {
-				System.out.println("La posición no es correcta.");
+				System.out.println("La posiciÃ³n no es correcta.");
 			}
 			if(res==6) {
 				System.out.println("El tipo no es correcto.");
 			}
 			if(res==7) {
-				System.out.println("La entrada ya tenía un tipo asignado.");
+				System.out.println("La entrada ya tenÃ­aa un tipo asignado.");
 			}
 		}
 		return res;
@@ -571,13 +571,13 @@ public class TS_Gestor {
 	
 	/**
 	 * Devuelve el tipo de un identificador.
-	 * @param pos Posición del identificador.
-	 * @return El tipo de la entrada en la posición pos o null si hay error, que puede ser que la posición
-	 * no sea correcta o que la tabla en la que estaría el identificador no existe.
+	 * @param pos Posiciï¿½n del identificador.
+	 * @return El tipo de la entrada en la posiciï¿½n pos o null si hay error, que puede ser que la posiciï¿½n
+	 * no sea correcta o que la tabla en la que estarï¿½a el identificador no existe.
 	 */
 	public String getTipo(int pos) {
 		String res=null;
-		if(pos>0) { //Está en la tabla global
+		if(pos>0) { //Estï¿½ en la tabla global
 			if(global!=null) {
 				res=global.getTipo(pos);
 			}
@@ -585,7 +585,7 @@ public class TS_Gestor {
 				res=null;
 			}
 		}
-		else if(pos<0) { //Está en la tabla local
+		else if(pos<0) { //Estï¿½ en la tabla local
 			if(local!=null) {
 				res=local.getTipo(pos);
 			}
@@ -598,7 +598,7 @@ public class TS_Gestor {
 		}
 		if(debug) {
 			if(res==null) {
-				System.out.println("La posición no es correcta.");
+				System.out.println("La posiciÃ³n no es correcta.");
 			}
 		}
 		return res;
@@ -606,16 +606,16 @@ public class TS_Gestor {
 	
 	/**
 	 * Da valor entero a un atributo de un identificador.
-	 * @param pos Posición del identificador.
+	 * @param pos Posiciï¿½n del identificador.
 	 * @param atr Nombre del atributo.
 	 * @param valor Valor del atributo.
-	 * @return 0 si todo ha salido bien, 5 si la posición no es correcta, 7 si el atributo ya tenía un valor
-	 * asignado, 8 si el tipo de dato del atributo no está definido como ENTERO, 9 si el atributo no existe o
-	 * 10 si la tabla en la que estaría el identificador no existe.
+	 * @return 0 si todo ha salido bien, 5 si la posiciï¿½n no es correcta, 7 si el atributo ya tenï¿½a un valor
+	 * asignado, 8 si el tipo de dato del atributo no estï¿½ definido como ENTERO, 9 si el atributo no existe o
+	 * 10 si la tabla en la que estarï¿½a el identificador no existe.
 	 */
 	public int setValorAtributoEnt(int pos,String atr,int valor) {
 		int res=0;
-		if(pos>0) { //Está en la tabla global
+		if(pos>0) { //Estï¿½ en la tabla global
 			if(global!=null) {
 				res=global.setValorAtributoEnt(pos, atr, valor);
 			}
@@ -623,7 +623,7 @@ public class TS_Gestor {
 				res=10;
 			}
 		}
-		else { //Está en la tabla local
+		else { //Estï¿½ en la tabla local
 			if(local!=null) {
 				res=local.setValorAtributoEnt(pos, atr, valor);
 			}
@@ -636,7 +636,7 @@ public class TS_Gestor {
 				System.out.println("La tabla a la que se quiere acceder no existe.");
 			}
 			if(res==5) {
-				System.out.println("La posición no es correcta.");
+				System.out.println("La posiciÃ³n no es correcta.");
 			}
 			if(res==9) {
 				System.out.println("El atributo " + atr + " no existe.");
@@ -646,7 +646,7 @@ public class TS_Gestor {
 						+ "entero.");
 			}
 			if(res==7) {
-				System.out.println("El atributo " + atr + " ya tenía un valor asignado.");
+				System.out.println("El atributo " + atr + " ya tenÃ­a un valor asignado.");
 			}
 		}
 		return res;
@@ -654,15 +654,15 @@ public class TS_Gestor {
 	
 	/**
 	 * Devuelve el valor entero de un atributo de un identificador.
-	 * @param pos Posición del identificador.
+	 * @param pos Posiciï¿½n del identificador.
 	 * @param atr Nombre del atributo.
-	 * @return El valor entero del atributo atr del identificador de la posición pos o -1 si hay error,
-	 * que puede ser que el atributo o la posición no sean correctos, que la tabla en la que estaría el
-	 * identificador no existe o que el atributo no esté declarado como ENTERO.
+	 * @return El valor entero del atributo atr del identificador de la posiciï¿½n pos o -1 si hay error,
+	 * que puede ser que el atributo o la posiciï¿½n no sean correctos, que la tabla en la que estarï¿½a el
+	 * identificador no existe o que el atributo no estï¿½ declarado como ENTERO.
 	 */
 	public int getValorAtributoEnt(int pos,String atr) {
 		int res=-1;
-		if(pos>0) { //Está en la tabla global
+		if(pos>0) { //Estï¿½ en la tabla global
 			if(global!=null) {
 				res=global.getValorAtributoEnt(pos, atr);
 			}
@@ -670,7 +670,7 @@ public class TS_Gestor {
 				res=-1;
 			}
 		}
-		else { //Está en la tabla local
+		else { //Estï¿½ en la tabla local
 			if(local!=null) {
 				res=local.getValorAtributoEnt(pos, atr);
 			}
@@ -680,7 +680,7 @@ public class TS_Gestor {
 		}
 		if(debug) {
 			if(res==-1) {
-				System.out.println("Ha habido algún error con la posición o con el atributo.");
+				System.out.println("Ha habido algÃºn error con la posiciÃ³n o con el atributo.");
 			}
 		}
 		return res;
@@ -688,16 +688,16 @@ public class TS_Gestor {
 	
 	/**
 	 * Da valor de cadena a un atributo de un identificador.
-	 * @param pos Posición del identificador.
+	 * @param pos Posiciï¿½n del identificador.
 	 * @param atr Nombre del atributo.
 	 * @param valor Valor del atributo.
-	 * @return 0 si todo ha salido bien, 5 si la posición no es correcta, 7 si el atributo ya tenía un
-	 * valor asignado, 8 si el tipo de dato del atributo no está definido como CADENA, 9 si el atributo no
-	 * existe o 10 si la tabla en la que estaría el identificador no existe.
+	 * @return 0 si todo ha salido bien, 5 si la posiciï¿½n no es correcta, 7 si el atributo ya tenï¿½a un
+	 * valor asignado, 8 si el tipo de dato del atributo no estï¿½ definido como CADENA, 9 si el atributo no
+	 * existe o 10 si la tabla en la que estarï¿½a el identificador no existe.
 	 */
 	public int setValorAtributoCad(int pos,String atr,String valor) {
 		int res=0;
-		if(pos>0) { //Está en la tabla global
+		if(pos>0) { //Estï¿½ en la tabla global
 			if(global!=null) {
 				res=global.setValorAtributoCad(pos, atr, valor);
 			}
@@ -705,7 +705,7 @@ public class TS_Gestor {
 				res=10;
 			}
 		}
-		else { //Está en la tabla local
+		else { //Estï¿½ en la tabla local
 			if(local!=null) {
 				res=local.setValorAtributoCad(pos, atr, valor);
 			}
@@ -718,7 +718,7 @@ public class TS_Gestor {
 				System.out.println("La tabla a la que se quiere acceder no existe.");
 			}
 			if(res==5) {
-				System.out.println("La posición no es correcta.");
+				System.out.println("La posiciÃ³n no es correcta.");
 			}
 			if(res==9) {
 				System.out.println("El atributo " + atr + " no existe.");
@@ -728,7 +728,7 @@ public class TS_Gestor {
 						+ "cadena.");
 			}
 			if(res==7) {
-				System.out.println("El atributo " + atr + " ya tenía un valor asignado.");
+				System.out.println("El atributo " + atr + " ya tenÃ­a un valor asignado.");
 			}
 		}
 		return res;
@@ -736,15 +736,15 @@ public class TS_Gestor {
 	
 	/**
 	 * Devuelve el valor de cadena de un atributo de un identificador.
-	 * @param pos Posición del identificador.
+	 * @param pos Posiciï¿½n del identificador.
 	 * @param atr Nombre del atributo.
-	 * @return El valor de cadena del atributo atr del identificador de la posición pos o null si hay error,
-	 * que puede ser que el atributo o la posición no sean correctos, que la tabla en la que estaría el
-	 * identificador no existe o que el atributo no esté declarado como CADENA.
+	 * @return El valor de cadena del atributo atr del identificador de la posiciï¿½n pos o null si hay error,
+	 * que puede ser que el atributo o la posiciï¿½n no sean correctos, que la tabla en la que estarï¿½a el
+	 * identificador no existe o que el atributo no estï¿½ declarado como CADENA.
 	 */
 	public String getValorAtributoCad(int pos,String atr) {
 		String res=null;
-		if(pos>0) { //Está en la tabla global
+		if(pos>0) { //Estï¿½ en la tabla global
 			if(global!=null) {
 				res=global.getValorAtributoCad(pos, atr);
 			}
@@ -752,7 +752,7 @@ public class TS_Gestor {
 				res=null;
 			}
 		}
-		else { //Está en la tabla local
+		else { //Estï¿½ en la tabla local
 			if(local!=null) {
 				res=local.getValorAtributoCad(pos, atr);
 			}
@@ -762,7 +762,7 @@ public class TS_Gestor {
 		}
 		if(debug) {
 			if(res==null) {
-				System.out.println("Ha habido algún error con la posición o con el atributo.");
+				System.out.println("Ha habido algÃºn error con la posiciÃ³n o con el atributo.");
 			}
 		}
 		return res;
@@ -770,16 +770,16 @@ public class TS_Gestor {
 	
 	/**
 	 * Da valor en forma de lista de cadenas de un atributo de un identificador.
-	 * @param pos Posición del identificador.
+	 * @param pos Posiciï¿½n del identificador.
 	 * @param atr Nombre del atributo.
 	 * @param valor Valor del atributo.
-	 * @return 0 si todo ha salido bien, 5 si la posición no es correcta, 7 si el atributo ya tenía un valor
-	 * asignado, 8 si el tipo de dato del atributo no está definido como LISTA, 9 si el atributo no existe o
-	 * 10 si la tabla en la que estaría el identificador no existe.
+	 * @return 0 si todo ha salido bien, 5 si la posiciï¿½n no es correcta, 7 si el atributo ya tenï¿½a un valor
+	 * asignado, 8 si el tipo de dato del atributo no estï¿½ definido como LISTA, 9 si el atributo no existe o
+	 * 10 si la tabla en la que estarï¿½a el identificador no existe.
 	 */
 	public int setValorAtributoLista(int pos,String atr,String[] valor) {
 		int res=0;
-		if(pos>0) { //Está en la tabla global
+		if(pos>0) { //Estï¿½ en la tabla global
 			if(global!=null) {
 				res=global.setValorAtributoLista(pos, atr, valor);
 			}
@@ -787,7 +787,7 @@ public class TS_Gestor {
 				res=10;
 			}
 		}
-		else { //Está en la tabla local
+		else { //Estï¿½ en la tabla local
 			if(local!=null) {
 				res=local.setValorAtributoLista(pos, atr, valor);
 			}
@@ -800,7 +800,7 @@ public class TS_Gestor {
 				System.out.println("La tabla a la que se quiere acceder no existe.");
 			}
 			if(res==5) {
-				System.out.println("La posición no es correcta.");
+				System.out.println("La posiciÃ³n no es correcta.");
 			}
 			if(res==9) {
 				System.out.println("El atributo " + atr + " no existe.");
@@ -810,7 +810,7 @@ public class TS_Gestor {
 						+ "lista.");
 			}
 			if(res==7) {
-				System.out.println("El atributo " + atr + " ya tenía un valor asignado.");
+				System.out.println("El atributo " + atr + " ya tenÃ­a un valor asignado.");
 			}
 		}
 		return res;
@@ -818,15 +818,15 @@ public class TS_Gestor {
 	
 	/**
 	 * Devuelve el valor en forma de lista de cadenas de un atributo de un identificador.
-	 * @param pos Posición del identificador.
+	 * @param pos Posiciï¿½n del identificador.
 	 * @param atr Nombre del atributo.
-	 * @return El valor en forma de lista de cadenas del atributo atr del identificador de la posición pos o
-	 * null si hay error, que puede ser que el atributo o la posición no sean correctos, que la tabla en la que
-	 * estaría el identificador no existe o que el atributo no esté declarado como LISTA.
+	 * @return El valor en forma de lista de cadenas del atributo atr del identificador de la posiciï¿½n pos o
+	 * null si hay error, que puede ser que el atributo o la posiciï¿½n no sean correctos, que la tabla en la que
+	 * estarï¿½a el identificador no existe o que el atributo no estï¿½ declarado como LISTA.
 	 */
 	public String[] getValorAtributoLista(int pos,String atr) {
 		String[] res=null;
-		if(pos>0) { //Está en la tabla global
+		if(pos>0) { //Estï¿½ en la tabla global
 			if(global!=null) {
 				res=global.getValorAtributoLista(pos, atr);
 			}
@@ -834,7 +834,7 @@ public class TS_Gestor {
 				res=null;
 			}
 		}
-		else { //Está en la tabla local
+		else { //Estï¿½ en la tabla local
 			if(local!=null) {
 				res=local.getValorAtributoLista(pos, atr);
 			}
@@ -844,14 +844,14 @@ public class TS_Gestor {
 		}
 		if(debug) {
 			if(res==null) {
-				System.out.println("Ha habido algún error con la posición o con el atributo.");
+				System.out.println("Ha habido algÃºn error con la posiciÃ³n o con el atributo.");
 			}
 		}
 		return res;
 	}
 	
 	/**
-	 * Muestra por pantalla una tabla de símbolos.
+	 * Muestra por pantalla una tabla de sï¿½mbolos.
 	 * @param tabla Tabla que se quiere mostrar.
 	 * @return 0 si todo ha salido bien o 10 si la tabla que se quiere mostrar no existe.
 	 */
@@ -883,14 +883,14 @@ public class TS_Gestor {
 		}
 		if(debug) {
 			if(res==10) {
-				System.out.println("Se está intentando mostrar una tabla que no existe.");
+				System.out.println("Se estÃ¡ intentando mostrar una tabla que no existe.");
 			}
 		}
 		return res;
 	}
 	
 	/**
-	 * Escribe en un fichero la representación de una tabla de símbolos.
+	 * Escribe en un fichero la representaciï¿½n de una tabla de sï¿½mbolos.
 	 * @param tabla Tabla que se quiere escribir.
 	 * @return 0 si se ha escrito correctamente o 10 si la tabla que se quiere escribir no existe.
 	 */
@@ -922,7 +922,7 @@ public class TS_Gestor {
 		}
 		if(debug) {
 			if(res==10) {
-				System.out.println("Se está intentando escribir una tabla que no existe.");
+				System.out.println("Se estÃ¡ intentando escribir una tabla que no existe.");
 			}
 		}
 		if(primera_escritura&&res==0) {
@@ -932,10 +932,10 @@ public class TS_Gestor {
 	}
 	
 	/**
-	 * Destruye una tabla de símbolos.
+	 * Destruye una tabla de sï¿½mbolos.
 	 * @param tabla Tabla que se quiere destruir.
-	 * @return 0 si todo ha salido bien, 10 si la tabla que se quiere destruir no existe, 15 si se está intentando
-	 * destruir la tabla global sin haber destruido la tabla local o 16 si se está intentando destruir la tabla de
+	 * @return 0 si todo ha salido bien, 10 si la tabla que se quiere destruir no existe, 15 si se estï¿½ intentando
+	 * destruir la tabla global sin haber destruido la tabla local o 16 si se estï¿½ intentando destruir la tabla de
 	 * palabras reservadas sin haber destruido la tabla global.
 	 */
 	public int destroy(Tabla tabla) {
@@ -979,14 +979,14 @@ public class TS_Gestor {
 		}
 		if(debug) {
 			if(res==10) {
-				System.out.println("Se está intentando destruir una tabla que no existe.");
+				System.out.println("Se estÃ¡ intentando destruir una tabla que no existe.");
 			}
 			if(res==15) {
-				System.out.println("Se está intentando destruir la tabla global sin haber destruido la tabla"
+				System.out.println("Se estÃ¡ intentando destruir la tabla global sin haber destruido la tabla"
 						+ "local.");
 			}
 			if(res==16) {
-				System.out.println("Se está intentando destruir la tabla de palabras reservadas sin haber destruido"
+				System.out.println("Se estÃ¡ intentando destruir la tabla de palabras reservadas sin haber destruido"
 						+ " la tabla local.");
 			}
 		}
@@ -1007,7 +1007,7 @@ public class TS_Gestor {
 	 */
 	private String normalizar(String nombre) {
 		if (nombre == null || nombre.isEmpty()) {
-            return nombre; //Devuelve la entrada original si está vacía o es nula
+            return nombre; //Devuelve la entrada original si estï¿½ vacï¿½a o es nula
         }
 
         // Quitar los acentos usando Normalizer
@@ -1017,7 +1017,7 @@ public class TS_Gestor {
         // Quitar los espacios
         String sinEspacios = sinAcentos.replaceAll("\\s+", "_");
 
-        //Agregar una letra si comienza con un número
+        //Agregar una letra si comienza con un nï¿½mero
         if (Character.isDigit(sinEspacios.charAt(0))||sinEspacios.charAt(0)=='_') {
             sinEspacios = "A_" + sinEspacios;
         }

@@ -169,7 +169,8 @@ public class TablaSimbolos {
     }
 
 	public void setTipo(int posicion, String tipo) {
-		gestor.setTipo(posicion, tipo);
+		 int r = gestor.setTipo(posicion, tipo);
+		    if (r != 0) System.out.println("setTipo(" + posicion + ", " + tipo + "): error " + r);
 	}
 
 	public void setDirMemoria(int posicion, int desplazamiento) {

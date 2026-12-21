@@ -21,7 +21,7 @@ public class AnalizadorSintactico {
 			// A
 			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "26:id:T:K:67", "err", "err", "err", "err", "err", "err", "err", "err", "void:33", "err", "err", "err", "err"},
 			// B
-			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "24:S:23", "err", "err", "for:(:id:D:;:E:;:G:):{:C:}:22", "err", "24:S:23", "if:(:E:):S:21", "err", "26:let:id:T:D:;:25", "24:S:23", "err", "24:S:23", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "24:S:23", "err", "err", "for:(:id:D:;:E:;:G:):{:C:}:22", "err", "24:S:23", "if:(:E:):S:21", "err", "26:let:id:27:T:D:;:25", "24:S:23", "err", "24:S:23", "err", "err", "err", "err", "err", "err", "err"},
 			// C
 			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "24:B:71:C:72", "err", "err", "24:B:71:C:72", "err", "24:B:71:C:72", "24:B:71:C:72", "err", "24:B:71:C:72", "24:B:71:C:72", "err", "24:B:71:C:72", "err", "err", "err", "err", "err", "34", "err"},
 			// D
@@ -31,7 +31,7 @@ public class AnalizadorSintactico {
 			// E1
 			{"err", "331", "err", "err", "331", "err", "331", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "||:R:E1:102", "err", "err"},
 			// F
-			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "26:function:id:51:H:(:A:):{:52:C:}:53", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "26:function:id:51:H:(:A:):27:{:52:C:}:53", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
 			// G
 			{"err", "34", "err", "++:id:32", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "id:=:E:31", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
 			// H
@@ -49,7 +49,7 @@ public class AnalizadorSintactico {
 			// R1
 			{"err", "331", "err", "err", "331", "err", "331", "err", "==:U:R1:104", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "331", "err", "err"},
 			// S
-			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "echo:E:;:81", "err", "err", "err", "err", "id:84:S1:23", "err", "err", "err", "prompt:id:;:82", "err", "return:X:;:83", "err", "err", "err", "err", "err", "err", "err"},
+			{"err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "echo:E:;:81", "err", "err", "err", "err", "id:84:S1:231", "err", "err", "err", "prompt:id:;:82", "err", "return:X:;:83", "err", "err", "err", "err", "err", "err", "err"},
 			// S1
 			{"(:L:):;:92", "err", "err", "err", "err", "err", "err", "=:E:;:91", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err"},
 			// T
@@ -59,7 +59,7 @@ public class AnalizadorSintactico {
 			// U1
 			{"err", "331", "+:V:U1:106", "err", "331", "-:V:U1:106", "331", "err", "331", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "331", "err", "err"},
 			// V
-			{"(:E:):232", "err", "err", "++:id:126", "err", "err", "err", "err", "err", "err", "cad:125", "err", "ent:122", "err", "err", "err", "id:84:V1:23", "err", "err", "err", "err", "real:123", "err", "err", "veracidad:124", "err", "err", "err", "err", "err"},
+			{"(:E:):232", "err", "err", "++:id:126", "err", "err", "err", "err", "err", "err", "cad:125", "err", "ent:122", "err", "err", "err", "id:84:V1:231", "err", "err", "err", "err", "real:123", "err", "err", "veracidad:124", "err", "err", "err", "err", "err"},
 			// V1
 			{"(:L:):131", "132", "132", "err", "132", "132", "132", "err", "132", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "err", "132", "err", "err"},
 			// X
@@ -96,7 +96,7 @@ public class AnalizadorSintactico {
 	private final HashMap<String, Integer> traductorTerminales= new HashMap<>();
 
 	public AnalizadorSintactico(String dir, AnalizadorSemantico aSemantico) {
-		gestErr=new GestorErrores();
+		gestErr=aSemantico.getGestorErrores();
 		aLexico=new AnalizadorLexico(dir, gestErr,aSemantico);
 		pila=new Stack<>();
 		aSem=aSemantico;
@@ -132,6 +132,7 @@ public class AnalizadorSintactico {
 				int fila = traductorNoTerminales.get(tope);
 				if(M[fila][columna].contains("err")) {
 					System.out.println(fila+", "+columna);
+					System.out.println(tope+", "+token.getCodToken());
 					llamadaError(fila);
 					return;
 				}
