@@ -118,6 +118,7 @@ public class AnalizadorSemantico {
 		String idTipo= tS.buscaTipoTS(idPos);
 		Variable l = pilaAux.pop();
 		pilaAux.pop();
+		System.out.println("Parametros "+l.getTipo());
 		if (idTipo.equals("función")){
 			if(tS.getTipoParams(idPos).equals(l.getTipo())) {
 				pilaAux.peek().setTipo(tS.getTipoRetorno(idPos));
@@ -184,7 +185,12 @@ public class AnalizadorSemantico {
 		else E.tipo] 
 	 */
 	private void accionSemantica111() {
-		pilaGet(2).setTipo(pilaAux.peek().getTipo().equals("vacio") ? pilaGet(1).getTipo() : pilaGet(1).getTipo()+"X"+pilaGet(2).getTipo());
+		if(pilaAux.peek().getTipo().equals("vacio")) {
+			pilaGet(2).setTipo(pilaGet(1).getTipo());
+		}
+		else {
+			pilaGet(2).setTipo(pilaGet(1).getTipo()+"X"+pilaAux.peek().getTipo());
+		}
 		pilaAux.pop();pilaAux.pop(); //pop(2)
 	}
 
@@ -570,10 +576,10 @@ else if(U.tipo==R1.tipo)
 		id.setTipo(tS.buscaTipoTS(Integer.parseInt(id.getAtributo())));
 		if(!id.getTipo().equals("vacio")) {
 			if(id.getTipo().equals(E.getTipo())){
-				pilaAux.peek().setTipo(E.getTipo());
+				pilaAux.peek().setTipo("tipo_OK");
 			}
 			else if(E.getTipo().equals("entero")) {
-				pilaAux.peek().setTipo(E.getTipo());
+				pilaAux.peek().setTipo("tipo_OK");
 				tS.setTipo(Integer.parseInt(id.getAtributo()), "entero");
 				tS.setDirMemoria(Integer.parseInt(id.getAtributo()), despG);
 				despG++;
@@ -672,8 +678,10 @@ else tipo_Error]
 				if(g.equals("tipo_OK")) {
 					pilaGet(11).setTipo(pilaAux.peek().getTipo());
 				}
+				else {
 				pilaGet(11).setTipo("tipo_Error");
 				gestErr.error22();
+				}
 			}
 			else {
 				pilaGet(11).setTipo("tipo_Error");

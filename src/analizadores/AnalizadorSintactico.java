@@ -67,28 +67,28 @@ public class AnalizadorSintactico {
 	};
 	private final int[][]nRegla= {
 			{ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 20,  0,  0,  0,  0,  0,  0,  0,  0, 21,  0,  0,  0,  0},  // A
-	        { 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  6,  0,  0,  5,  0,  6,  4,  0,  7,  6,  0,  6,  0,  0,  0,  0,  0,  0,  0},  // B
-	        { 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 24,  0,  0, 24,  0, 24, 24,  0, 24, 24,  0, 24,  0,  0,  0,  0,  0, 25,  0},  // C
-	        { 0,  0,  0,  0,  0,  0, 16, 15,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},  // D
-	        {32,  0,  0, 32,  0,  0,  0,  0,  0,  0, 32,  0, 32,  0,  0,  0, 32,  0,  0,  0,  0, 32,  0,  0, 32,  0,  0,  0,  0,  0},  // E
-	        { 0, 34,  0,  0, 34,  0, 34,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 33,  0,  0},  // E1
-	        { 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 17,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},  // F
-	        { 0, 10,  0,  9,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  8,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},  // G
-	        { 0,  0,  0,  0,  0,  0,  0,  0,  0, 18,  0,  0,  0, 18,  0,  0,  0,  0, 18,  0,  0,  0,  0, 18,  0, 19,  0,  0,  0,  0},  // H
-	        { 0, 23,  0,  0, 22,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},  // K
-	        {42, 43,  0, 42,  0,  0,  0,  0,  0,  0, 42,  0, 42,  0,  0,  0, 42,  0,  0,  0,  0, 42,  0,  0, 42,  0,  0,  0,  0,  0},  // L
-	        { 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  1,  2,  1,  1,  0,  1,  1,  0,  1,  0,  0,  0,  0,  0,  0,  3},  // P
-	        { 0, 45,  0,  0, 44,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},  // Q
-	        {35,  0,  0, 35,  0,  0,  0,  0,  0,  0, 35,  0, 35,  0,  0,  0, 35,  0,  0,  0,  0, 35,  0,  0, 35,  0,  0,  0,  0,  0},  // R
-	        { 0, 37,  0,  0, 37,  0, 37,  0, 36,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 37,  0,  0},  // R1
-	        { 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 27,  0,  0,  0,  0, 26,  0,  0,  0, 28,  0, 29,  0,  0,  0,  0,  0,  0,  0},  // S
-	        {31,  0,  0,  0,  0,  0,  0, 30,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},  // S1
-	        { 0,  0,  0,  0,  0,  0,  0,  0,  0, 13,  0,  0,  0, 12,  0,  0,  0,  0, 11,  0,  0,  0,  0, 14,  0,  0,  0,  0,  0,  0},  // T
-	        {38,  0,  0, 38,  0,  0,  0,  0,  0,  0, 38,  0, 38,  0,  0,  0, 38,  0,  0,  0,  0, 38,  0,  0, 38,  0,  0,  0,  0,  0},  // U
-	        { 0, 41, 39,  0, 41, 40, 41,  0, 41,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 41,  0,  0},  // U1
-	        {49,  0,  0, 54,  0,  0,  0,  0,  0,  0, 51,  0, 50,  0,  0,  0, 48,  0,  0,  0,  0, 52,  0,  0, 53,  0,  0,  0,  0,  0},  // V
-	        {55, 56, 56,  0, 56, 56, 56,  0, 56,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 56,  0,  0},  // V1
-	        {46,  0,  0, 46,  0,  0, 47,  0,  0,  0, 46,  0, 46,  0,  0,  0, 46,  0,  0,  0,  0, 46,  0,  0, 46,  0,  0,  0,  0,  0}   // X
+			{ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  6,  0,  0,  5,  0,  6,  4,  0,  7,  6,  0,  6,  0,  0,  0,  0,  0,  0,  0},  // B
+			{ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 24,  0,  0, 24,  0, 24, 24,  0, 24, 24,  0, 24,  0,  0,  0,  0,  0, 25,  0},  // C
+			{ 0,  0,  0,  0,  0,  0, 16, 15,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},  // D
+			{32,  0,  0, 32,  0,  0,  0,  0,  0,  0, 32,  0, 32,  0,  0,  0, 32,  0,  0,  0,  0, 32,  0,  0, 32,  0,  0,  0,  0,  0},  // E
+			{ 0, 34,  0,  0, 34,  0, 34,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 33,  0,  0},  // E1
+			{ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 17,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},  // F
+			{ 0, 10,  0,  9,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  8,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},  // G
+			{ 0,  0,  0,  0,  0,  0,  0,  0,  0, 18,  0,  0,  0, 18,  0,  0,  0,  0, 18,  0,  0,  0,  0, 18,  0, 19,  0,  0,  0,  0},  // H
+			{ 0, 23,  0,  0, 22,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},  // K
+			{42, 43,  0, 42,  0,  0,  0,  0,  0,  0, 42,  0, 42,  0,  0,  0, 42,  0,  0,  0,  0, 42,  0,  0, 42,  0,  0,  0,  0,  0},  // L
+			{ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  1,  2,  1,  1,  0,  1,  1,  0,  1,  0,  0,  0,  0,  0,  0,  3},  // P
+			{ 0, 45,  0,  0, 44,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},  // Q
+			{35,  0,  0, 35,  0,  0,  0,  0,  0,  0, 35,  0, 35,  0,  0,  0, 35,  0,  0,  0,  0, 35,  0,  0, 35,  0,  0,  0,  0,  0},  // R
+			{ 0, 37,  0,  0, 37,  0, 37,  0, 36,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 37,  0,  0},  // R1
+			{ 0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 27,  0,  0,  0,  0, 26,  0,  0,  0, 28,  0, 29,  0,  0,  0,  0,  0,  0,  0},  // S
+			{31,  0,  0,  0,  0,  0,  0, 30,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0},  // S1
+			{ 0,  0,  0,  0,  0,  0,  0,  0,  0, 13,  0,  0,  0, 12,  0,  0,  0,  0, 11,  0,  0,  0,  0, 14,  0,  0,  0,  0,  0,  0},  // T
+			{38,  0,  0, 38,  0,  0,  0,  0,  0,  0, 38,  0, 38,  0,  0,  0, 38,  0,  0,  0,  0, 38,  0,  0, 38,  0,  0,  0,  0,  0},  // U
+			{ 0, 41, 39,  0, 41, 40, 41,  0, 41,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 41,  0,  0},  // U1
+			{49,  0,  0, 54,  0,  0,  0,  0,  0,  0, 51,  0, 50,  0,  0,  0, 48,  0,  0,  0,  0, 52,  0,  0, 53,  0,  0,  0,  0,  0},  // V
+			{55, 56, 56,  0, 56, 56, 56,  0, 56,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0, 56,  0,  0},  // V1
+			{46,  0,  0, 46,  0,  0, 47,  0,  0,  0, 46,  0, 46,  0,  0,  0, 46,  0,  0,  0,  0, 46,  0,  0, 46,  0,  0,  0,  0,  0}   // X
 	};
 	private ArrayList<Integer> parse;
 	private AnalizadorSemantico aSem;
@@ -112,43 +112,52 @@ public class AnalizadorSintactico {
 		parse.clear();
 		pila.push(new Variable("$", ""));
 		pila.push(axioma);
-		//el token nos lo tiene que dar el analizador léxico
+		//el token nos lo tiene que dar el analizador léxico pero solo pedimos el siguiente cuando leemos uno i.e. token es null
 		Variable token = new Variable(aLexico.analisisL());
 
 		while(!pila.peek().simbolo().equals("$")) {
 			String tope = pila.peek().simbolo();
-			int columna = traductorTerminales.get(token.simbolo());
-			if (traductorTerminales.containsKey(tope)) { //el tope es terminal
-				pila.pop();
-				if (tope.equals(token.simbolo())) {
-					aSem.pushAux(token);
-					token=new Variable(aLexico.analisisL());
-				}
-				else {
-					gestErr.error9(token.simbolo(), tope);
-				}
-			}
-			else if (traductorNoTerminales.containsKey(tope)) {//el tope no es terminal
-				int fila = traductorNoTerminales.get(tope);
-				if(M[fila][columna].contains("err")) {
-					System.out.println(fila+", "+columna);
-					System.out.println(tope+", "+token.getCodToken());
-					llamadaError(fila);
-					return;
-				}
-				aSem.pushAux(pila.pop());
-				parse.addLast(nRegla[fila][columna]);
-				String consecuente=M[fila][columna];
-				if(!consecuente.isEmpty()) {
-					String[]elementos = consecuente.split(":");
-					for(int i=elementos.length; i>0; --i) {
-						pila.push(new Variable(elementos[i-1], ""));
-					}
-				}
-			}
-			else {//accion semantica
+			boolean esTerminal= traductorTerminales.containsKey(tope);
+			boolean esNTerminal = traductorNoTerminales.containsKey(tope);
+			if(!esTerminal && ! esNTerminal) {//accion semantica
 				pila.pop();
 				aSem.traductorAcionSem(Integer.parseInt(tope));
+			}
+			else {
+
+				if (token==null) { //necesitamos token nuevo
+					token = new Variable(aLexico.analisisL());
+				}
+				int columna = traductorTerminales.get(token.simbolo());
+
+				if (esTerminal) { //el tope es terminal
+					pila.pop();
+					if (tope.equals(token.simbolo())) {
+						aSem.pushAux(token);
+						token=null; //hemos consumido token, necesitamos uno nuevo
+					}
+					else {
+						gestErr.error9(token.simbolo(), tope);
+					}
+				}
+				else {//el tope no es terminal
+					int fila = traductorNoTerminales.get(tope);
+					if(M[fila][columna].contains("err")) {
+						System.out.println(fila+", "+columna);
+						System.out.println(tope+", "+token.getCodToken());
+						llamadaError(fila);
+						return;
+					}
+					aSem.pushAux(pila.pop());
+					parse.addLast(nRegla[fila][columna]);
+					String consecuente=M[fila][columna];
+					if(!consecuente.isEmpty()) {
+						String[]elementos = consecuente.split(":");
+						for(int i=elementos.length; i>0; --i) {
+							pila.push(new Variable(elementos[i-1], ""));
+						}
+					}
+				}
 			}
 		}
 		if(!token.simbolo().equals("$")) {
@@ -185,7 +194,7 @@ public class AnalizadorSintactico {
 	}
 
 
-/*
+	/*
 	public static void main() {
 		AnalizadorSintactico aS = new AnalizadorSintactico("ficherotexto.txt");
 		if (aS.getParse() ==null) {
@@ -198,13 +207,13 @@ public class AnalizadorSintactico {
 		}
 		}
 	}
-	*/
+	 */
 	protected ArrayList<Integer> getParse() {
 		return parse;
 	}
 
 
-/*
+	/*
 	private void escribirTexto(String string) {
 		try (FileWriter escritor = new FileWriter("parse.txt", true)) {
 			escritor.write(string + " ");
@@ -212,15 +221,15 @@ public class AnalizadorSintactico {
 			e.printStackTrace();
 		}
 	}
-	*/
+	 */
 	protected Stack<Variable> getPila(){
 		return pila;
 	}
-	
+
 	protected void zonaDecl(boolean zonaD) {
 		this.aLexico.setZona(zonaD);
 	}
-	
+
 	private void rellenarTraductores() {
 		//hacer todos los puts
 		traductorNoTerminales.put("A", 0);

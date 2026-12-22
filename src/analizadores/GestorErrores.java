@@ -140,7 +140,7 @@ public class GestorErrores {
 
 	}
 	public void error22() {
-		escribirTexto("Error en la linea "+nLinea+" : Error semántico: La actualización del contador no es válida, debe ser un preutoincremento, asignación sencilla o nada.");
+		escribirTexto("Error en la linea "+nLinea+" : Error semántico: La actualización del contador no es válida, debe ser un preautoincremento, asignación sencilla o nada.");
 
 	}
 	public void errorAsig(String tipo1, String tipo2) {
