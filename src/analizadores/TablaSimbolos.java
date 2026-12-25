@@ -200,7 +200,7 @@ public class TablaSimbolos {
 	}
 	
 	public void insertaTipoFuncion(int pos, String[] tipoParams, String tipoRet) {
-	    int r = gestor.setTipo(pos, "función");
+	    int r = gestor.setTipo(pos, "funcion");
 	    if (r != 0) System.out.println("setTipo función: error " + r);
 
 		if(tipoParams[0].equals("vacio")) {

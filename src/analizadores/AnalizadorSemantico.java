@@ -119,7 +119,7 @@ public class AnalizadorSemantico {
 		Variable l = pilaAux.pop();
 		pilaAux.pop();
 		System.out.println("Parametros "+l.getTipo());
-		if (idTipo.equals("función")){
+		if (idTipo.equals("funcion")){
 			if(tS.getTipoParams(idPos).equals(l.getTipo())) {
 				pilaAux.peek().setTipo(tS.getTipoRetorno(idPos));
 			}
@@ -157,7 +157,7 @@ public class AnalizadorSemantico {
 	}
 
 	private void accionSemantica124() {
-		pilaGet(1).setTipo("lógico");
+		pilaGet(1).setTipo("logico");
 		pilaAux.pop();
 	}
 
@@ -271,7 +271,7 @@ else if(U.tipo==R1.tipo)
 			pilaAux.peek().setTipo(UTipo);
 		}
 		else if(UTipo.equals(R1Tipo)) {
-			pilaAux.peek().setTipo("lógico");
+			pilaAux.peek().setTipo("logico");
 		}
 		else {
 			pilaAux.peek().setTipo("tipo_Error");
@@ -289,7 +289,7 @@ else if(U.tipo==R1.tipo)
 		Variable R=pilaAux.pop();	
 		String RTipo=R.getTipo();
 		pilaAux.pop();
-		if(RTipo.equals("lógico")&&(E1Tipo.equals("lógico")||E1Tipo.equals("vacio"))){
+		if(RTipo.equals("logico")&&(E1Tipo.equals("logico")||E1Tipo.equals("vacio"))){
 			pilaAux.peek().setTipo(RTipo);
 		}
 		else {
@@ -312,7 +312,7 @@ else if(U.tipo==R1.tipo)
 		if(E1Tipo.equals("vacio")) {
 			pilaAux.peek().setTipo(RTipo);
 		}
-		else if(E1Tipo.equals("lógico")&&RTipo.equals("lógico")){
+		else if(E1Tipo.equals("logico")&&RTipo.equals("logico")){
 			pilaAux.peek().setTipo(RTipo);
 		}
 		else {
@@ -327,7 +327,7 @@ else if(U.tipo==R1.tipo)
 		String idTipo= tS.buscaTipoTS(idPos);
 		Variable l = pilaAux.pop();
 		pilaAux.pop();
-		if (idTipo.equals("función")){
+		if (idTipo.equals("funcion")){
 			if(tS.getTipoParams(idPos).equals(l.getTipo())) {
 			pilaAux.peek().setTipo("tipo_OK");
 			}
@@ -524,7 +524,7 @@ else if(U.tipo==R1.tipo)
 		pilaAux.pop();
 	}
 	private void accionSemantica43() {
-		pilaGet(1).setTipo("lógico");
+		pilaGet(1).setTipo("logico");
 		pilaGet(1).setAncho(1);
 		pilaAux.pop();
 	}
@@ -674,7 +674,7 @@ else tipo_Error]
 		String e = pilaGet(5).getTipo();
 		String g = pilaGet(3).getTipo();
 		if((d.equals(idTipo)|| d.equals("vacio"))) {
-			if(e.equals("lógico")) {
+			if(e.equals("logico")) {
 				if(g.equals("tipo_OK")) {
 					pilaGet(11).setTipo(pilaAux.peek().getTipo());
 				}
@@ -704,7 +704,7 @@ else tipo_Error]
 		Variable E=pilaAux.pop();
 		pilaAux.pop();
 		pilaAux.pop();
-		if(E.getTipo().equals("lógico")){
+		if(E.getTipo().equals("logico")){
 			pilaAux.peek().setTipo(S.getTipo());
 		}
 		else {
