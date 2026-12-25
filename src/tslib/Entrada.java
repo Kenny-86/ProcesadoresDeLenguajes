@@ -579,6 +579,7 @@ public class Entrada {
 				}
 				break;
 			case TIPO_PARAM:
+				if(!atr.tieneValor()) break; //Para que no imprima TipoParam sin valor
 				if(atr.getTipoDatoAtributo().equals(TS_Gestor.TipoDatoAtributo.ENTERO)) {
 					if(!atr.tieneValor()) {
 						escribirFichero(fich,"	+ TipoParam: 0\n",primera_escritura);
@@ -602,7 +603,8 @@ public class Entrada {
 					else {
 						String[] valor=atr.getValorLista();
 						for(int i=0;i<valor.length;i++) {
-							escribirFichero(fich,"	+ TipoParam" + (i+1) +": '" + valor[i] + "'\n",primera_escritura);
+							//escribirFichero(fich,"	+ TipoParam" + (i+1) +": '" + valor[i] + "'\n",primera_escritura);
+							escribirFichero(fich,"	+ TipoParam" + (i+1) +": '" + normalizar(valor[i]) + "'\n",primera_escritura);
 						}
 					}
 				}
@@ -650,7 +652,8 @@ public class Entrada {
 						escribirFichero(fich,"	+ TipoRetorno: '-'\n",primera_escritura);
 					}
 					else {
-						escribirFichero(fich,"	+ TipoRetorno: '" + atr.getValorCad() + "'\n",primera_escritura);
+						//escribirFichero(fich,"	+ TipoRetorno: '" + atr.getValorCad() + "'\n",primera_escritura);
+						escribirFichero(fich,"	+ TipoRetorno: '" + normalizar(atr.getValorCad()) + "'\n",primera_escritura);
 					}
 				}
 				else {
