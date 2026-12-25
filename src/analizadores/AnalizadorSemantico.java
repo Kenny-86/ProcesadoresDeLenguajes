@@ -24,7 +24,7 @@ public class AnalizadorSemantico {
 	}
 
 	public static void main(String[] args){
-		AnalizadorSemantico aSem = new AnalizadorSemantico("TablaSimbolos.txt", "ficheroTexto.txt");
+		AnalizadorSemantico aSem = new AnalizadorSemantico("TablaSimbolos.txt", "PldG16.txt");
 		aSem.accionSemantica11();
 		aSem.aSt.analisisSi();
 		aSem.accionSemantica12();
@@ -530,7 +530,7 @@ else if(U.tipo==R1.tipo)
 	}
 	private void accionSemantica42() {
 		pilaGet(1).setTipo("real");
-		pilaGet(1).setAncho(1);
+		pilaGet(1).setAncho(2);
 		pilaAux.pop();
 	}
 	private void accionSemantica41() {
